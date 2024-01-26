@@ -15,7 +15,7 @@
 to summarize our call
 
 
-
+ 
 contract stuff: 
 - work
 	- till now done
@@ -52,10 +52,11 @@ tech stuff:
 				- if $n$ is constant $m$ increases randomness 
 					- (permutations without repetition) where $n$ is all available operators $m$ is pool/cluster size $\frac{n!}{(n-m)!}$  
 			- $n$ has much stronger weight than $m$, the effect can be analyzed
-	- takeaways
-		- we want to keep the property of small NOs to participate -> aim for 1/2 eth 
-		- we want high resiliency of validators within the network -> reached at 7 shares already IMO
-		- if these two conditions could be achieved at 7, that might be the way to go 
-		- more shares, give us more room to manoeuvre if for some reason the overall col. requirement would need to be increased
-		- -> let's test the network load with different num. of shares 
+### takeaways
+
+- we want to keep the property of small NOs to participate -> aim for 1/2 eth 
+- we want high resiliency of validators within the network -> reached at 7 shares already IMO
+- if these two conditions could be achieved at 7, that might be the way to go 
+- more shares, give us more room to manoeuvre if for some reason the overall col. requirement would need to be increased
+- -> let's test the network load with different num. of shares 
 

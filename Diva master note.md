@@ -7,7 +7,7 @@
 - who are the principal agents in the system, what are their incentives & principles to uphold 
 [[diva protocol ideas v2]]
 - main doc analyzing possible mechanisms, attacks & issues from the first principles, idea dump & analyzer 
-[[diva-system-design-analysis/Diva system design questions for shamir]]
+[[diva-system-design-internal/Diva system design questions for shamir]]
 - clarification regarding current system design 
 [[diva tokenomics notes]]
 - notes questions on current tokenomics
