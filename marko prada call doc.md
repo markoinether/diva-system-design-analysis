@@ -60,3 +60,5 @@ tech stuff:
 - more shares, give us more room to manoeuvre if for some reason the overall col. requirement would need to be increased
 - -> let's test the network load with different num. of shares 
 
+
+%% random change %% 
