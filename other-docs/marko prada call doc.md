@@ -45,7 +45,7 @@ tech stuff:
 			- less bandwidth load on nodes 
 			- less P2P connections needed
 			- -> can we test this in internal devnet? 
-		- randomness
+		- randomness 
 			- ?larger set of combinations of creating a validator?
 				- the set $n$ will be same or lower if larger $m$ is chosen
 					- -> can be modeled how will the $n$ change 
@@ -64,4 +64,5 @@ tech stuff:
 ## 2024-01-26
 
 - Agenda
-	- 
+
+excalidraw ext

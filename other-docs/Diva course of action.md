@@ -25,16 +25,23 @@ map different distinct mechanisms, their goals, effects, properties
 
 ### Work
 
-#### Ongoing 
+#### Completed
+
 - analyzing system design from first principles 
 	- get a good idea what is "ideal" design 
 - analyzing tokenomics from first principles 
 	- get a good idea what is "ideal" design 
 
+- create system design overview
+	- get feedback if the understanding is correct
+
+#### Ongoing 
+
 - analyzing our current system design 
 	- get a good idea of different mechanisms and the motivation behind them
 - analyzing our current tokenomics design
 	- get a good idea of different mechanisms and the motivation behind them
+
 
 #### Next steps 
 
@@ -47,8 +54,7 @@ map different distinct mechanisms, their goals, effects, properties
 	- clarify my understanding of current system 
 		- -> complete high level model of the system design 
 
-- create system design overview
-	- get feedback if the understanding is correct
+
 
 - create tokenomics design overview 
 	- get feedback if the understanding is correct
