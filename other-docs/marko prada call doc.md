@@ -61,4 +61,7 @@ tech stuff:
 - -> let's test the network load with different num. of shares 
 
 
-%% random change 2222%%   
+## 2024-01-26
+
+- Agenda
+	- 

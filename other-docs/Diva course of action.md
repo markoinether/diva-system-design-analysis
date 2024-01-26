@@ -36,6 +36,12 @@ map different distinct mechanisms, their goals, effects, properties
 - analyzing our current tokenomics design
 	- get a good idea of different mechanisms and the motivation behind them
 
+#### Next steps 
+
+- what is the specific design we are currently working towards? 
+	- spec? 
+- what is the timeline  
+
 #### Backlog
 - with prada 
 	- clarify my understanding of current system 
