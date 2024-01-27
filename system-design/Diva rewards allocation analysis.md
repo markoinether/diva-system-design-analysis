@@ -77,6 +77,11 @@ NOs get rewards based on num. shares they operate
 ### RpC (Rewards per Collateral) pro rata rewards 
 Collateral at Stake rewards. NOs get rewarded for CoS on pro rata basis 
 
+eg 
+
+o1 = 10eth 
+
+sum(on) = 1000eth 
 
 - Benefits 
 	- **System finds equilibrium on its own** 

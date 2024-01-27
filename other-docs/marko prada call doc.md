@@ -66,3 +66,74 @@ tech stuff:
 - Agenda
 
 excalidraw ext
+
+- to do 
+	- answer 
+		- what is the safe amount of collateral per validator? 
+			- prerequesite
+				- ? how much randomness can we expect 
+				- ? how much visibility over the network can we expect? 
+				- 
+
+
+- randomness 
+	- prada 
+		- there may be situation where we lose the randomness 
+		- worst case 
+			- no randomness 
+		- incentivize randomness 
+		- ideas 
+			- network would view num. of Operators 
+		- honest scenario 
+			- each one is honest 
+				- marko
+					- honest action should be rational 
+						- e.g. operators should not receive higher rewards by deploying more operator instances 
+	- ? what should be a good num. of tickets one operator should get? 
+- find
+	- Keyshare prices 
+		- how much is the amount you pay for first keyshare? 
+		- how much for last? 
+		- by how much to decrease it? what is the function of the 
+	- what is the max amount of lottery tickets per operator? 
+
+
+- operator sybil attack -> how easy / hard is it fish for validator shares? 
+	- lower capital efficiency 
+### Useful terms
+
+CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is split into 16 shares, 1 share will cost 32/16/1 == 2ETH, if CM is 2 than one share would cost 1ETH (32/16/2). The higher the CM the better the capital efficiency and lower the collateral_per_validator
+
+### Takeaways
+
+
+- concern / thing to solve for 
+	- **randomness is king** 
+		- we need to design mechanisms coordinate to keep randomness under any network conditions (network is full or empty). This gives us the ability of much higher capital efficiency than rocketpool and other systems. 
+			- -> ways how to ensure randomness 
+				- RpC (Rewards per Collateral) mechanism
+					- pushes system towards always having unassigned shares $s_u$  (free TVL capacity)
+					- has it's issues, see more detailed analysis [[Diva rewards allocation analysis#RpC (Rewards per Collateral) pro rata rewards]]
+				- ? New prada's mechanism? 
+				- ? can we incentivize free TVL capacity under  RpS (Rewards per Share) paradigm?
+		- IF LOW -> CM LOW, if we cannot keep randomness, our base case for collateral is that of rocket_pool (4)
+		- IF HIGH -> CM HIGH, we want to get here to increase the network capacity & operator profitability 
+
+
+### Next steps
+
+- marko -> study / model
+	- Keyshare prices 
+		- how much is the amount you pay for first keyshare? 
+		- how much for last? 
+		- by how much to decrease it? what is the function of the 
+	- what is the max amount of lottery tickets per operator? 
+	- 
+- prada -> write down new mechanism  
+	- operator / operators rewards
+		- properties 
+			- keeps RpS(rewards per share dynamics)
+			- RpS are dynamic and change 
+				- what do they depend on? -> what is the reward function? 
+		- ? pros / cons? 
+			- what are they? 
