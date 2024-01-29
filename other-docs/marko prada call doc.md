@@ -99,7 +99,9 @@ excalidraw ext
 
 
 - operator sybil attack -> how easy / hard is it fish for validator shares? 
-	- lower capital efficiency 
+	- attacker has lower capital efficiency 
+
+
 ### Useful terms
 
 CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is split into 16 shares, 1 share will cost 32/16/1 == 2ETH, if CM is 2 than one share would cost 1ETH (32/16/2). The higher the CM the better the capital efficiency and lower the collateral_per_validator

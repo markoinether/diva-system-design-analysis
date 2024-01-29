@@ -88,12 +88,12 @@ The ratio of the controlled shares at which controlling shares gives you control
 Let's set the base case to 100% CoC. This is a conservative assumption since competition uses ~25% and less. 
 The caveat with this model is also that only a small portion of attacker-controlled shares are observably attacking the network (similar to competition). Ideal obfuscation mechanism of the attacker is to own shares by as many operators as possible which should be discouraged. 
 
-###### Corruption multiplier under different levels of network share control 
+###### Collateral multiplier under different levels of network share control 
 
 **<40% share control** 
 - cost of corruption is up to 20x collateral (40/2)
 	- -> NO can operate up to 20x his collateral
-		- -> $corruptionMultiplier = 20$
+		- -> $CollateralMultiplier = 20$
 			- 32*20= 6400 eth to 1 val
 			- rocketpool -> val/4 
 				- 8 =32/4 eth to 1 val
@@ -102,22 +102,22 @@ The caveat with this model is also that only a small portion of attacker-control
 **<45% share control** 
 - cost of corruption is up to 8x collateral (45/5.6)
 	- -> NO can operate up to 8x his collateral
- 		- -> $corruptionMultiplier = 8$ 
+ 		- -> $CollateralMultiplier = 8$ 
  
 **<50% share control** 
 - cost of corruption is up to 5x collateral (50/10)
 	- -> NO can operate up to 5x his collateral
-		- -> $corruptionMultiplier = 5$ * 4 
+		- -> $CollateralMultiplier = 5$ * 4 
 		- if 1 share is worth 2eth 
 			- 32/20 = 1.6 / 16 = 0.1
 
 The **CoC hinges on the attackers ability of hiding the ownership** of non-attacking shares (those that are a part of other clusters) or the lack there of. 
 
-$CoC =attackerSharesValue * shareVisibility * corruptionMultiplier$
+$CoC =attackerSharesValue * shareVisibility * CollateralMultiplier$
 
 CoC under <40% share control with 10% share visibility 
 
-$CoC =attackerSharesValue * 0.1 * 20 = attackerSharesValue * 2$ 
+$CoC =attackerSharesValue * 0.5 * 20 = attackerSharesValue * 10$ 
 	- These results are still good, but this is under perfect randomness, the question will be how close could we get to it. 
 ###### Reason about & Optimize for 
 
