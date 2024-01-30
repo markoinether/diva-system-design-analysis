@@ -115,7 +115,7 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 			- -> ways how to ensure randomness 
 				- RpC (Rewards per Collateral) mechanism
 					- pushes system towards always having unassigned shares $s_u$  (free TVL capacity)
-					- has it's issues, see more detailed analysis [[Diva rewards allocation analysis#RpC (Rewards per Collateral) pro rata rewards]]
+					- has it's issues, see more detailed analysis [[diva-system-design-docs/system-design/Diva rewards allocation analysis#RpC (Rewards per Collateral) pro rata rewards]]
 				- ? New prada's mechanism? 
 				- ? can we incentivize free TVL capacity under  RpS (Rewards per Share) paradigm?
 		- IF LOW -> CM LOW, if we cannot keep randomness, our base case for collateral is that of rocket_pool (4)

@@ -20,7 +20,7 @@ $TVL_{potential}$ - Max TVL that system can absorb at current CoS
 	## Variables to target 
 ### $TVL / TVL_{potential}$ 
 
-$TVL / TVL_{potential}$  $ratio$ (corresponds to $s_a / s_p$ also see [[Diva rewards allocation analysis#operator / operators rewards -> dynamic (stakers / operators rewards -> dynamic)]])
+$TVL / TVL_{potential}$  $ratio$ (corresponds to $s_a / s_p$ also see [[diva-system-design-docs/system-design/Diva rewards allocation analysis#operator / operators rewards -> dynamic (stakers / operators rewards -> dynamic)]])
 
 - motivation
 	- the motivation is to ensure that new stakers can always come and stake and the system has enough capacity

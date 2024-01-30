@@ -52,7 +52,7 @@ $s_u$ - unassigned shares - $(s_p-s_a)$ shares that could be potentially allocat
 - NO floods network with many operators / large TVL
 
 
-### RpS (Rewards per Share) pro rata rewards 
+### RpS (Rewards per Share) Static pro rata rewards 
 NOs get rewards based on num. shares they operate
 
 
@@ -74,7 +74,7 @@ NOs get rewards based on num. shares they operate
 		- this results in much lower profitability for small to medium NOs who potentially will leave the system 
 
 
-### RpC (Rewards per Collateral) pro rata rewards 
+### RpC (Rewards per Collateral) Dynamic pro rata rewards 
 Collateral at Stake rewards. NOs get rewarded for CoS on pro rata basis 
 
 eg 
