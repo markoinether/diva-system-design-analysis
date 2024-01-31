@@ -120,7 +120,7 @@ AFAIK this attack has not taken place yet.
 				- - explicit knowledge of network topology to outside player (government, other corrupting)
 					- ? pseudo-randomness may solve this  
 			- **Maximize randomness in the validator share distribution**
-			  Under max randomness the attack is the most costly (see [[Diva share distribution analysis]])
+			  Under max randomness the attack is the most costly (see [[diva-system-design-docs/system-design/Diva share distribution analysis]])
 				- Prevent "validator share fishing" (see below)
 
 
@@ -153,7 +153,7 @@ The obvious defense is to have an open threat to slash attacker's collateral and
 
 > ? are we ready to do this? we should communicate it as soon as possible. 
 
-To maximize $OperatorCollateral$ we should maximize the randomness in the validator share distribution. For more see [[Diva share distribution analysis]]. 
+To maximize $OperatorCollateral$ we should maximize the randomness in the validator share distribution. For more see [[diva-system-design-docs/system-design/Diva share distribution analysis]]. 
 
 #### paradigms 
 ##### attacker is a solo proposer 

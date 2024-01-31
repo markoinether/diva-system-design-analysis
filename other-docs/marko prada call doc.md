@@ -111,7 +111,7 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 
 - concern / thing to solve for 
 	- **randomness is king** 
-		- we need to design mechanisms coordinate to keep randomness under any network conditions (network is full or empty). This gives us the ability of much higher capital efficiency than rocketpool and other systems. 
+		- we need to design mechanisms coordinate to keep randomness under any network conditions (network is full or empty). This gives us the ability of much higher capital efficiency than rocketpool and other systems. **Under very low randomness capital efficiency is actually worse** than in rocket_pool and similar systems. 
 			- -> ways how to ensure randomness 
 				- RpC (Rewards per Collateral) mechanism
 					- pushes system towards always having unassigned shares $s_u$  (free TVL capacity)
