@@ -31,24 +31,7 @@ $validatorCollateral/shareTreshold/(CollateralMultiplier*ShareVisibility)*Collat
 -> 0.32 per Validator, this cannot cover slashing
 
 - ?what is the visibility + multiplier at 2 eth validator? 
--
-- prada 
-	- more tickets, more chance to have full validator 
-	- lot of collateral comes to the network at one time
-		- they need >60% of tickets in any round 
-			- deposits 1000 eth suddenly 
-				- solutions 
-					- ? limit voting power of NO
-					- have min limit on $ks_u$ in each round (on the network level)
-						- IF round has less then 1000 $ks_u$ validator is not assigned 
-							- reason - if the staker comes with large collateral it is easy to hunt for new shares even with small collateral
-						- effects 
-							- attack of hunting for shares is not impossible but more costly, attacker needs to have over 70% of all $s_u$ in the given round
-		- slashing 
-			- **max uncorrelated slashing** 
-				- 1 - 2 eth 
-					- double check 
-					- 
+
 
 The upper bound is determined by **CollateralMultiplier** and **ShareVisibility**. This assumes Atacker controls no more than 40% of the network shares at any given round, the distribution of shares has the best randomness and the network has 50% visibility of the attacker-controlled shares. 
 
@@ -66,7 +49,11 @@ The upper bound is determined by **CollateralMultiplier** and **ShareVisibility*
 - We could start at the lower bound of keyshares 
 	- advantages 
 		- we see / can analyze $s_u$ in each round
-			- based on this we can adjust the multiplier 
+			- we can see total $s_u$ 
+				- -> can calculate total collateral needed to be controled by attacker to control randomness 
+			- we can potentially see what portion of $s_u$ are known entities
+				- ? could be assumed to not attack or at least not collude with other entities? 
+	- -> Sbased on this we can adjust the multiplier 
 ### Takeaways 
 
 The upper bound hinges upon **CollateralMultiplier** and **ShareVisibility**. 

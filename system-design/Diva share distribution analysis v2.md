@@ -186,13 +186,13 @@ Cases
 - attacker can flood the network with new operators by bearing additional collateral requirements defined as: 
 	- $c_{o+}*numOfOperators$ 
 
-2. Probability $P=m/n$, $m=numOfUnassignedShares$, $\forall m<x(m=m)$ $\forall m>x(m=x)$, $x=maxVotingPower$  $n=numOfOperators$ 
+2. Probability $P=m/n$, $m=numOfUnassignedShares$, $\forall m<x(m=m),$ $\forall m>x(m=x)$, $x=maxVotingPower$  $n=numOfOperators$ 
 	Probability is calculated based on $s_u$ up to certain number $x$, after which it no longer increases.
 
 - $x$ defines max effective operator balance for the attacker 
-- IF x -> small
+- IF $m$ -> small
 	- the system tends to effectively converge to case 1
-- IF x -> big 
+- IF $m$ -> big 
 	- system tends to converge to case 3
 - unintended consequences 
 	- let's assume most large operators are honest and obide by the protocol rules. After they reach the limit $x$ of $s_u$ no additional new collateral increases their probability of being allocated a share. If an attacker exists for whom this level $x$ is not prohibitive, he gains advantage by launching multiple operator and his cumulative probability $P(validatorControl)$ is higher than his collateral. 
@@ -209,6 +209,14 @@ Cases
 
 The problem is further worsened if $Profit_{operator}$ is a calculated as a function of his active shares $s_a$ rather than his potential shares $s_p$. If this were the case every rational agent would try to maximize his chances to capture as many shares as possible. 
 ### Attacks
+
+In general we assume that attacker does not want to have large stake in the system. He is trying to maximize the impact he has with as little resources as possible. 
+
+It is plausible that a large network stakeholder would be an attacker, although it is highly unlikely. Most attacks we have seen are attacks with limited resources (defi hacks) or extremely large potential payoff (UST depeg). 
+
+**Takeaways**
+
+- system should be robust in the sense that any advange is costly, to be more exact at least as costly for the attacker as for the honest player
 
 #### share fishing
 Attacker spins up momentarily large num. of operators to increase his chances to gain validator threshold. i.e. He could spin up 9 times as many operators as is the operator set before validator assignment. 

@@ -139,3 +139,26 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 				- what do they depend on? -> what is the reward function? 
 		- ? pros / cons? 
 			- what are they? 
+
+
+
+## 2024-01-31 
+
+
+- prada 
+	- more tickets, more chance to have full validator 
+	- lot of collateral comes to the network at one time
+		- they need >60% of tickets in any round 
+			- deposits 1000 eth suddenly 
+				- solutions 
+					- ? limit voting power of NO
+					- have min limit on $ks_u$ in each round (on the network level)
+						- IF round has less then 1000 $ks_u$ validator is not assigned 
+							- reason - if the staker comes with large collateral it is easy to hunt for new shares even with small collateral
+						- effects 
+							- attack of hunting for shares is not impossible but more costly, attacker needs to have over 70% of all $s_u$ in the given round
+		- slashing 
+			- **max uncorrelated slashing** 
+				- 1 - 2 eth 
+					- double check 
+					- 
