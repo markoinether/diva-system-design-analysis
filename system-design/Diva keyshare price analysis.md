@@ -18,8 +18,10 @@ $ShareVisibility$ = how many shares are visible by the network as belonging to t
 #### Lower 
 $validatorCollateral/shareTreshold/(CollateralMultiplier*ShareVisibility)*CollateralLevel$ ->
 
-- $32/11/(1*1)*(8/32)=0.\overline{72}$ ETH
-- $32/11/(1*1)*(2/32)=0.\overline{18}$ ETH
+
+
+- $32/11/(1*1)*(1.1/32)=0.\overline{18}$ ETH => share price after $k$ 
+	- it give 2.9 ETH per validator
 
 
 This gives the same level of security as competition and assumes zero randomness in the share distribution. We can assume SV = 1 as we can we get full view of the attacking validator and the CM = 1
@@ -135,9 +137,16 @@ Cost of additional operator is important, since it quantifies agent's disincenti
 
 Operator cost can be thought of as a function with properties described below. Since cost-per-share is constant after operator acquires $k$ shares operators  costs at any point after $k$ could be described as $c_{o}= s*c_s +c_{o+}$ where $c_{o}$ is final operator cost $s$ is number of shares and $c_s$ is cost per share and $c_{o+}$ is the additional cost of running an operator. 
 
+- -> 3.2 -> 1.6 per validator cost 
+
+- worst caste slashing 
+	- 
 
 **Cost function**
 
+- start with 
+	- $32/11/(1*1)*(2/32)=0.\overline{18}$ ETH => share price after $k$ 
+		- this covers any losses that validator can incurr
 properties:
 - function is monotonically decreasing, up to share $k$ after which it is flat 
 - it has a plateau period after which it becomes horizontal 

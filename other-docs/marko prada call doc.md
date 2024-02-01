@@ -161,4 +161,30 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 			- **max uncorrelated slashing** 
 				- 1 - 2 eth 
 					- double check 
-					- 
+
+
+
+## 2024-02-01
+
+
+- slashing 
+	- uncorrelated
+		- slashing 
+			- 1 slashing
+			- bleeding 
+			- inactivity 
+	- correlated slashing
+		- slashing 
+		- bleeding
+- ? what is the correlation risk? 
+
+
+- -> analyze -> if 100 shares is the max voting power, what is the cost of attack? 
+- -> DIVA utility, Operator collateral? 
+	- e.g. 
+		- operator deposits .18 eth if + 1 DIVA OR .2 ETH
+			- DIVA -> part of the collateral 
+			- lowers col. requirement of ETH 
+	- can we find any other way? 
+	- gives diva price floor 
+	- 

@@ -206,6 +206,11 @@ Cases
 	This is the base case that makes no assumptions about operators in the system
 
 
+-> if 100 shares is the max voting power, what is the cost of attack? 
+
+if you 5000 eth 
+1. create 5 operators
+2. wind down operators as my shares get allocated 
 
 The problem is further worsened if $Profit_{operator}$ is a calculated as a function of his active shares $s_a$ rather than his potential shares $s_p$. If this were the case every rational agent would try to maximize his chances to capture as many shares as possible. 
 ### Attacks
