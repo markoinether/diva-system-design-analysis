@@ -81,8 +81,8 @@ NOs get rewards based on num. shares they operate
 
 ### RpS (Rewards per Share) Dynamic pro rata rewards 
 
-
-NOs get rewards based on num. shares they operate. The reward per share is dynamic, depending on unassigned shares ($s_u$) in the network. 
+#### mechanism overivew
+NOs get rewards based on num. shares they operate. The reward per share is dynamic, depending on all unassigned shares all($s_u$) in the network from which Operator's shares are deducted. The deducting is necessary to combat conflicting incentives ( see "Creates inverse incentives" section below), 
 
 
 - healthy $ratio = s_a/s_p$ (?0.9) must be maintained for network to function properly, deviations to both side are detrimental.
@@ -111,7 +111,8 @@ NOs get rewards based on num. shares they operate. The reward per share is dynam
 
 - ? what is the difference in effects between this and RpC? 
 	- - lottery mechanism discouraging small NOs remains 
-	- + network flooding is not directly profitable
+	- + network flooding is not directly profitable, the attack is still viable, but takes time and does not profit the attacker directly. 
+	- 
 
 - Problems 
 	- attacker floods network with a large collateral 
@@ -125,10 +126,19 @@ NOs get rewards based on num. shares they operate. The reward per share is dynam
 
 	- NO floods network with many operators / large TVL
 		- this results in much lower profitability for small to medium NOs who potentially will leave the system 
-	- Creates opposite incentives 
+	- Creates inverse incentives 
 		- NO by increasing $s_u$, increases his probability of share assignment, but decreases his profitability
 			- weird incentive 
 				- larger operator must optimize between depositing large amounts of share into the network giving them better chance of getting a new share, but decreasing their probability
+			- fix 
+				- NO's $s_u$ do not count towards total $s_u$ for the share calculation 
+					- effects 
+						- different NOs have different profitability at the same level of $s_u$. 
+						- attack 
+							- griefing ->t NO deposits large amount of col. decreasing the rewards for others
+								- ? is this an issue? 
+									- only if NO can effectively game this, withdrawing / depositing col. at will 
+										- -> another reason to have warming up + cooling down periods
 - Questions
 	- where does the extra profit not paid to NOs go? 
 
