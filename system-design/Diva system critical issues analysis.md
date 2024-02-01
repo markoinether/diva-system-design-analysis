@@ -66,7 +66,18 @@ This type of slashing (if we disregard software failure analyzed above) is stric
 
 
 #### Premeditated / Voluntary slashing
-This attack is seems to be the worst possible attack with regards to slashing. It is both realizabe and rational. 
+This attack is seems to be the worst possible attack with regards to slashing. It is both realizabe and rational.  
+
+##### Damage size
+? what is the max damage premeditated slashing can cause?
+- 2 slashings?
+	- ? can there be two slashing, if an attacker times his attack well? 
+		- 
+
+? how realistic is it that attacker can cause correlated slashing? 
+- not realistic at all
+	- attacker needs to control large % of DIVA network, while DIVA needs to have large ETH network share
+	- 
 
 
 ##### Assumptions about the attacker

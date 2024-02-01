@@ -16,7 +16,10 @@ $CollateralMultiplier$ = what is the multiplier by which we can lower collateral
 $ShareVisibility$ = how many shares are visible by the network as belonging to the attacking operator(s) as a ratio from of all shares. i.e. SV = 0.5 means that network can attribute 50% of attacker controlled shares to the attacker.   
 
 #### Lower 
-$validatorCollateral/shareTreshold/(CollateralMultiplier*ShareVisibility)*CollateralLevel$ -> $32/11/(1*1)*0.25=0.\overline{72}$ ETH
+$validatorCollateral/shareTreshold/(CollateralMultiplier*ShareVisibility)*CollateralLevel$ ->
+
+- $32/11/(1*1)*(8/32)=0.\overline{72}$ ETH
+- $32/11/(1*1)*(2/32)=0.\overline{18}$ ETH
 
 
 This gives the same level of security as competition and assumes zero randomness in the share distribution. We can assume SV = 1 as we can we get full view of the attacking validator and the CM = 1
@@ -38,9 +41,9 @@ $validatorCollateral/shareTreshold/(CollateralMultiplier*ShareVisibility)*Collat
 					- ? limit voting power of NO
 					- have min limit on $ks_u$ in each round (on the network level)
 						- IF round has less then 1000 $ks_u$ validator is not assigned 
-							- reason - if the staker comes with large 
+							- reason - if the staker comes with large collateral it is easy to hunt for new shares even with small collateral
 						- effects 
-							- attack is more costly, attacker needs to get over this share treshold
+							- attack of hunting for shares is not impossible but more costly, attacker needs to have over 70% of all $s_u$ in the given round
 		- slashing 
 			- **max uncorrelated slashing** 
 				- 1 - 2 eth 
@@ -49,6 +52,21 @@ $validatorCollateral/shareTreshold/(CollateralMultiplier*ShareVisibility)*Collat
 
 The upper bound is determined by **CollateralMultiplier** and **ShareVisibility**. This assumes Atacker controls no more than 40% of the network shares at any given round, the distribution of shares has the best randomness and the network has 50% visibility of the attacker-controlled shares. 
 
+### Ideas 
+
+- try to analyze worst possible case under different network topologies 
+	- assumption 
+		- we know identity of many large players that we assume to be non-attacking
+	- we could treat all other nodes as adversary (useful if we can identify 50+% of the network)
+		- depending on the assumption of honest nodes in the system it can give us good bound on the attacker max leverage / network control 
+- ? have variable collateral requirement based on $s_u$ in any given round? 
+	- seems really messy & impractical 
+
+
+- We could start at the lower bound of keyshares 
+	- advantages 
+		- we see / can analyze $s_u$ in each round
+			- based on this we can adjust the multiplier 
 ### Takeaways 
 
 The upper bound hinges upon **CollateralMultiplier** and **ShareVisibility**. 
@@ -122,11 +140,13 @@ We need to make sure that the average of attacker's probabilities $\overline{P(v
 
 
 
-### Cost of additional Operator 
+### Cost of additional Operator $c_{o+}$
 
-- **? What is the disincentive to launch new operator?**  
+- **? What is the disincentive to launch new operator?**  -> What is the additional cost of running an operator? 
 
-Cost of additional operator is important, since it quantifies agent's disincentive to launch a new operator.  can be thought of as a cost of running Operator if we are taking the view of the attacker wanted to attack the network. 
+Cost of additional operator is important, since it quantifies agent's disincentive to launch a new operator.  Can be thought of as a cost of running additional operator if we are taking the view of an attacker wanting to attack the network. 
+
+Operator cost can be thought of as a function with properties described below. Since cost-per-share is constant after operator acquires $k$ shares operators  costs at any point after $k$ could be described as $c_{o}= s*c_s +c_{o+}$ where $c_{o}$ is final operator cost $s$ is number of shares and $c_s$ is cost per share and $c_{o+}$ is the additional cost of running an operator. 
 
 
 **Cost function**
@@ -151,8 +171,8 @@ operator cost calculation:
 
 
 
-#### general calculation 
- $$\Big(\int_{0}^{m} f(x) \,dx\Big) - \Big( f(m)*m \Big), \forall x,m \geq k$$
+#### general calculation $c_{o+}$
+ $$c_{o+} = \Big(\int_{0}^{m} f(x) \,dx\Big) - \Big( f(m)*m \Big), \forall x,m \geq k$$
 
 
 #### Questions 
