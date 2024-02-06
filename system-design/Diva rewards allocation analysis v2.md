@@ -1,12 +1,15 @@
 # Diva rewards allocation analysis v2
 
 
+
 - [[#Overview|Overview]]
 - [[#Definitions|Definitions]]
 	- [[#Definitions#Assumptions|Assumptions]]
 	- [[#Definitions#Attacks|Attacks]]
-	- [[#Definitions#RpS (Rewards per Share) pro rata rewards|RpS (Rewards per Share) pro rata rewards]]
-	- [[#Definitions#RpC (Rewards per Collateral) pro rata rewards|RpC (Rewards per Collateral) pro rata rewards]]
+	- [[#Definitions#RpS (Rewards per Share) Static pro rata rewards|RpS (Rewards per Share) Static pro rata rewards]]
+	- [[#Definitions#RpS (Rewards per Share) Dynamic pro rata rewards|RpS (Rewards per Share) Dynamic pro rata rewards]]
+		- [[#RpS (Rewards per Share) Dynamic pro rata rewards#mechanism overivew|mechanism overivew]]
+	- [[#Definitions#RpC (Rewards per Collateral) Dynamic pro rata rewards|RpC (Rewards per Collateral) Dynamic pro rata rewards]]
 	- [[#Definitions#Hybrid solution|Hybrid solution]]
 	- [[#Definitions#Rewards allocation Dynamic vs Static|Rewards allocation Dynamic vs Static]]
 		- [[#Rewards allocation Dynamic vs Static#stakers / operators rewards (operator / operators -> static)|stakers / operators rewards (operator / operators -> static)]]
@@ -81,7 +84,6 @@ NOs get rewards based on num. shares they operate
 
 ### RpS (Rewards per Share) Dynamic pro rata rewards 
 
-#### mechanism overivew
 NOs get rewards based on num. shares they operate. The reward per share is dynamic, depending on all unassigned shares all($s_u$) in the network from which Operator's shares are deducted. The deducting is necessary to combat conflicting incentives ( see "Creates inverse incentives" section below), 
 
 
@@ -111,7 +113,8 @@ NOs get rewards based on num. shares they operate. The reward per share is dynam
 
 - ? what is the difference in effects between this and RpC? 
 	- - lottery mechanism discouraging small NOs remains 
-	- + network flooding is not directly profitable, the attack is still viable, but takes time and does not profit the attacker directly. 
+	- ~ network flooding is not directly profitable, the attack is still viable, but takes time and does not profit the attacker directly. 
+		- network flooding will have to be addressed of rewards alloc. mechanism
 	- 
 
 - Problems 

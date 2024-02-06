@@ -14,6 +14,9 @@
 				- [[#Results implications#Possible solution|Possible solution]]
 - [[#Collateral at Stake (CoS)|Collateral at Stake (CoS)]]
 - [[#Shares allocation|Shares allocation]]
+	- [[#Shares allocation#definitions|definitions]]
+	- [[#Shares allocation#Obeservations|Obeservations]]
+		- [[#Obeservations#Case 2 examples|Case 2 examples]]
 	- [[#Shares allocation#Attacks|Attacks]]
 		- [[#Attacks#share fishing|share fishing]]
 			- [[#share fishing#Solutions / Improvements|Solutions / Improvements]]
@@ -213,6 +216,27 @@ if you 5000 eth
 2. wind down operators as my shares get allocated 
 
 The problem is further worsened if $Profit_{operator}$ is a calculated as a function of his active shares $s_a$ rather than his potential shares $s_p$. If this were the case every rational agent would try to maximize his chances to capture as many shares as possible. 
+
+#### Case 2 examples 
+
+Cost of validator 
+- -> 3.2 -> 1.6 per validator cost 
+
+- linear curve  $f(x)=\frac{1}{n}\cdot x\ +m$ 
+- $k$ = 100
+- $f(1) = 3.2/16 = 0.2$ 
+-  $f(k) = 1.6/16 = 0.1$ 
+
+additional cost of validator $c_{o+}$ 
+- $\big(f(1)-f(k)\big)*k/2$ -> calculating triangle 
+- $(0.2-0.1)*100/2 = 5$
+
+network topology 
+- 5 large players above limit (70% of network)
+- 10 medium between 50-100 shares 
+- 20 small 10-50 
+- 100 super small 1-10 
+- -> voting unassigned shares 
 ### Attacks
 
 In general we assume that attacker does not want to have large stake in the system. He is trying to maximize the impact he has with as little resources as possible. 

@@ -134,6 +134,7 @@ The goal of this analysis is to identify & analyze different mechanisms that mig
 ### DIVA as network fee
 Some portion of the staking rewards (1-2%) are used to automatically buy DIVA which is then burned. (roughly same effect as directly redistributing the rewards but without the legal implications). This creates a demand pressure on DIVA directly proportional to the ETH TVL thus creating a direct link between TVL and DIVA token price.     
 
+
 - observations 
 	- straight forward value transfer mechanism 
 	- clean, elegant, easy to reason about 

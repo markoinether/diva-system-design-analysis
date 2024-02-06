@@ -179,6 +179,14 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 - ? what is the correlation risk? 
 
 
+- Prada
+32 ETH are slashed when 33% of the network (300k validators are slashed)
+1.05 ETH are slashed when 1 validator is slashed
+0.1% of the network
+
+
+
+
 - -> analyze -> if 100 shares is the max voting power, what is the cost of attack? 
 - -> DIVA utility, Operator collateral? 
 	- e.g. 
@@ -187,4 +195,6 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 			- lowers col. requirement of ETH 
 	- can we find any other way? 
 	- gives diva price floor 
-	- 
+
+
+- max voting power forces implied cost $c_{o+}$ 
