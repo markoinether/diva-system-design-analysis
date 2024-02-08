@@ -200,7 +200,7 @@ In this class of mechanisms we are increasing operator rewards by decreasing sta
 ### Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)
 
 **General mechanism class description**
-In this class of mechanisms system keeps stable $R_{o}$ and finds equilibrium by splitting rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio. This is the first order fast adjustment, and allows for $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$ ratio to be stable without the need to be adjusted, or to be adjusted on a longer timeframes.  The $o_r$ ratio indirectly translates into changing $n_f$ ratio. 
+In this class of mechanisms system keeps stable $R_{o}$ and finds equilibrium by splitting rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio. This is the first order fast adjustment, and allows for not needing to adjust $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$ ratio, or for it to be adjusted on a longer timeframe.  The $o_r$ ratio directly translates into changing $n_f$ ratio. 
 
 #### RpC (Rewards per Collateral) mechanism
 
