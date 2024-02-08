@@ -388,8 +388,6 @@ Depends on the assumptions. The question is how much more expensive is it to ope
 By have a large amount of $s_i$ in the network, he will get assigned shares in new validators almost immediately. 
 If we assume that majority of the operator's costs consists of his collateral (95%) and his operational setup costs(all except paying for computation & bandwidth), such as paying for personal & setting up the machines & maintenance (4%) it does not really matter if an operator has large amounts of inactive shares. He has been already forced to undergo 99% of his costs by providing collateral and setting up his machines and the system prices this resource correctly by pricing $s_p$ and not $s_a$. 
 
-, since at some point he would just purchase more bandwidth & computational power from his provider.
-
 If on the other hand the operator's operational costs grow significantly with each new share he operates, the system is pricing this resource incorrectly. In that case, $s_i$ and $s_a$ should be treated separately and $s_i$ given less weight in the rewards calculation than $s_a$. 
 
 > -> What can we assume are the marginal cost of operating n+1 share? 
