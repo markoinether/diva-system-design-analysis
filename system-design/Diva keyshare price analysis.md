@@ -51,7 +51,7 @@ This mechanism makes first share cost more than second, third or kth up to some 
 
 ### Motivation
 
-- form of weak sybil resistance 
+- form of sybil resistance 
 	- it should be less capital efficient to run multiple operators than a single one, thus discourage this behaviour by making it more costly to do so
 
 
@@ -239,12 +239,16 @@ This mechanism limits the number of shares that have a voting power at any given
 
 ### Motivation 
 
-- prevent validator share centralization in any given round 
+- prevent validator share centralization in any given round to few operators 
+
 
 ### Unintended consequences 
 
 - under network condition of large $s_u$ motivates large operators to run multiple operator instances, which can be later combined into one. 
 	- they temporary have 
+
+
+- rational non attacking player has different strategy than honest players
 
 ## Security properties 
 
@@ -290,6 +294,7 @@ It is important to note that attacker could strategically target the rounds in w
 ##### Example 
 | voting shares max | 100 |
 |-------------------|-----|
+
 
 | analysis of unassigned shares  $s_u$                                                            | num. of operators | average shares | total shares | % total shares | voting shares | % voting shares |
 |-------------------------------------------------------------------------------------------------|-------------------|----------------|--------------|----------------|---------------|-----------------|
@@ -467,6 +472,7 @@ Observe, the last 3 rows, these define attacker's gain under different network t
 - possible dynamic adjustability 
 	- **attacker's effective voting multiple** can be directly gained from network topology, thus it is possible to have the key variables adjust dynamically based on its current state.
 	- **operator voting power** can also be dynamically adjusted, It is to be adjusted, the triangles must be adjusted at the same time. 
+		- 
 	- most realistic adjustment
 		- triangle 
 			- by prolonging it 
@@ -483,6 +489,43 @@ Observe, the last 3 rows, these define attacker's gain under different network t
 	- uncertain gains for added complexity
 		- works only under very optimistic assumptions about network topology 
 
+
+
+--------------------------------
+
+ - motivation for max voting power 
+	 - validator centralization between too few operators 
+		 - honest players (rational, non-attacking)
+			 - 
+		 - byzentine players
+			 - any preferential treatment for an operator is detrimental to our randomness
+				 - 
+	 - loss of validator liveness (validator goes offline) 
+		 - if operator runs multiple nodes, loss of liveness is not an issue 
+	 - 
+
+
+### Mechanism 3 - max share per Operator condition 
+
+- conditions 
+	- validator shares 
+		- distributed to at least 4 operators 
+		- 
+
+
+
+ - base case - no max voting power
+
+
+- adjusting voting power 
+	- compared against base case 
+		- no max voting power
+	- max limit 
+		- if too high 
+			- irrelevant
+		- if too low 
+			- attacker gains 
+			- 
 
 
 

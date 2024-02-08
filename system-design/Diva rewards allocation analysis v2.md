@@ -37,7 +37,12 @@ $s_u$ - unassigned shares - $(s_p-s_a)$ shares that could be potentially allocat
 	-  $\lim_{ratio\to 0}$ ,  $\lim_{ratio\to 1}$ 
 		- Both limits are bad for different reasons
 
+### Type of Rewards
 
+- Stakers / Operators
+
+
+- 1 Operator / All operators 
 ### Assumptions
 
 - NO costs
@@ -54,7 +59,10 @@ $s_u$ - unassigned shares - $(s_p-s_a)$ shares that could be potentially allocat
 
 - NO floods network with many operators / large TVL
 
+### Condtions 
 
+- Cumulative operator rewards are high enough, so that if network capacity is full the operator rewards is so high that it attracts new capital into the system 
+	- e.g. full capacity -> Operator has 50% APR on his collateral
 ### RpS (Rewards per Share) Static pro rata rewards 
 NOs get rewards based on num. shares they operate
 
@@ -84,11 +92,16 @@ NOs get rewards based on num. shares they operate
 
 ### RpS (Rewards per Share) Dynamic pro rata rewards 
 
-NOs get rewards based on num. shares they operate. The reward per share is dynamic, depending on all unassigned shares all($s_u$) in the network from which Operator's shares are deducted. The deducting is necessary to combat conflicting incentives ( see "Creates inverse incentives" section below), 
+NOs get rewards based on num. shares they operate. The reward per share is dynamic, depending on all unassigned shares ($s_u$) in the network from which Operator's shares are deducted. The deducting is necessary to combat conflicting incentives ( see "Creates inverse incentives" section below).
+
+e.g. 
+1. RpS 5%APR at $s_u$ = 400, 
+2. more collateral comes into system $s_u$ = 800 -> RpS -> 4%APR for all shares in the system
+3. 
 
 
 - healthy $ratio = s_a/s_p$ (?0.9) must be maintained for network to function properly, deviations to both side are detrimental.
-	- IF $s_a \ll s_p$ (network has **large capacity(randomness)** amount of unassigned shares)
+	- IF $s_a \ll s_p$ (network has **large network capacity(randomness)** amount of unassigned shares)
 		- effects
 			- centralizing effects due to lottery mechanism - high variance in real vs expected profits 
 				- inability for small NO to participate, if share are distributed randomly, as there is not much chance they will receive any.
@@ -102,7 +115,7 @@ NOs get rewards based on num. shares they operate. The reward per share is dynam
 								- ? is this possible?
 								- if this min. amount is too high, the self correction does not work. -> this should not be the case, we can see what is the profitability of the competition can make educated guesses 
 			- 
-	- IF $s_a \sim s_p$ $=>$ $\lim_{ratio\to 1}$ (network has **low capacity(randomness)** -> low amount of unassigned shares)
+	- IF $s_a \sim s_p$ $=>$ $\lim_{ratio\to 1}$ (network has **low network capacity(randomness)** -> low amount of unassigned shares)
 		- effects
 			- incentive to start gaming the system, fishing for new validator shares by flooding the system with large number of nodes most of which could be depreciated. 
 		- self correcting? -> Yes, ONLY if base RpS is higher than required by the market
@@ -153,7 +166,26 @@ eg
 
 $O_1 = 10eth$
 
-$sum(O_n) = 1000eth$
+$sum(O_n) = 1000eth$ -> operators 
+- distributed to all potential shares 
+	- market determines Single operator rewards
+
+
+- dynamics 
+	- if more TVL enters Operator set 
+		- reward for every piece of TVL goes down 
+			- -> single operator rewards go down 
+			
+- rewards per $s_p$ 
+
+- 
+
+	- 
+
+90000 -> stakers 
+
+
+
 
 - Benefits 
 	- **System finds equilibrium on its own** 
@@ -208,8 +240,12 @@ $sum(O_n) = 1000eth$
 
 ### Rewards allocation Dynamic vs Static 
 
-There are two axis on which opertor rewards could be distributed. First is rewards division between stakers and operators **(stakers/operators**, currently 7 / 91) and the second could be division of rewards pool amongst active operator shares(**operator/operators**, currently translated into static RpS). 
+There are two axis on which opertor rewards could be distributed. First is rewards division between stakers and operators **(stakers/operators**, currently 10 / 91) and the second could be division of operator rewards pool() amongst active operator shares(**operator/operators**, currently translated into static RpS). 
 
+- rewards pool() = x 
+	- x shares rewards allocated between the shares 
+	- some allocaton to unutilized shares -> $s_u$(alloc)>$s_p$
+	- allocate shares based on (alll operators potential shares)
 #### stakers / operators rewards (operator / operators -> static)
 ##### static (default)
 This is currently static. Operator rewards are determined by $assignedShares * RpS$ and $RpS$ is determined by $CM$(Capital Multiplier) based on what $CollateralPerShare$ level the network deems acceptable. The issue is that the system is either overpaying or underpaying for operators' services (let's hope former is the case).
