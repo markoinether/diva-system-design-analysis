@@ -290,7 +290,7 @@ These increased operator rewards should incentivize new operators to enter the s
 
 Obeserve that this change is equivalent to 
 
-**NOTICE:** This change is functionally equivalent to operators removing capital, both are lowering the network capacity and are functionally equivalent.  In practice, operators would probably remove their ETH from the system (but not necessarily) also to use it somewhere else which would decrease $R_{o}$ as well, however, this change would still necessarily increase $i_{s_p}$ since operator's potential is always strictly larger than his collateral. If this was not the case operator could not operate more than his collateral.  
+**NOTICE:** This change is functionally equivalent to operators removing capital, both are lowering the network capacity and are functionally equivalent. In practice, operators would probably remove their ETH from the system (but not necessarily) also to use it somewhere else which would decrease $R_{o}$ as well, however, this change would still necessarily increase $i_{s_p}$ since operator's potential is always strictly larger than his collateral. If this was not the case operator could not operate more than his collateral.  
 $$
 i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}^-} => i_{s_p}^+ 
 $$
@@ -329,9 +329,9 @@ Notice that any changes in the system caused by changing the amount of stake in 
 If at 
 $T_0$:
 $\displaystyle n_f=\frac{s_a}{s_p} = \frac{8000}{10000}=0.8$
-then at 
+then staker deposits 16 eth, this results in activation of 160 shares
 $T_1$:
-$\displaystyle n_f=\frac{s_a}{s_p} = \frac{8160}{1000}=0.816$
+$\displaystyle n_f=\frac{s_a}{s_p} = \frac{8160}{10000}=0.816$
 
 This result's in all operators' rewards to increase by 2% $\displaystyle\frac{0.816}{0.8}=1.02$
 
@@ -345,7 +345,7 @@ From the operator reward function $f(x)$ and the examples it should be clear tha
 Even though individual operator's rewards are fully determined by the market, we can easily observe that there is some max operator profit which is reached when network is running at full network capacity $n_f=1$. We need to make sure that operators' profit are sufficient at much lower capacity, i.e. if the network capacity is 80% full.  
 
 **Increasing operator rewards ratio $\displaystyle  o_r$ decreases network fullness $n_f$**
-Operator reward function $f(x)$ implies that increase of $o_r$ increases his rewards. However, at the time it happens it incentivizes new operators to enter the system or old ones to deposit more collateral in. When this collateral inevitably comes and equilibrium is restored, we will be left with new lower $n_f$ at the equilibrium.
+Operator reward function $f(x)$ implies that increase of $o_r$ increases his rewards. However, at the time it happens it incentivizes new operators to enter the system or old ones to deposit more collateral in. When this collateral inevitably comes and equilibrium is restored, we will be left with new lower $n_f$ at the new equilibrium.
 Thus these two variables $\displaystyle  o_r$ changes $n_f$ are inversely proportional. 
 
 $o_r \propto \frac{1}{n_f}$
@@ -426,69 +426,6 @@ No
 
 --------------------------------
 
-
-
-```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
-
-```
-
-
-
---------------------------------
-
-
-Also the set both sets are made the sum of individual agent within each group, i.e. $\sum_{i=1}^{k_u} p(n_i)$
-
-
-
-
-
-```latex
-\documentclass{letter}
-  \usepackage{tikz}
-  \def\firstcircle{(90:1.75cm) circle (2.5cm)}
-  \def\secondcircle{(210:1.75cm) circle (2.5cm)}
-  \def\thirdcircle{(330:1.75cm) circle (2.5cm)}
-  \begin{document}
-    \begin{tikzpicture}
-      \begin{scope}
-    \clip \secondcircle;
-    \fill[cyan] \thirdcircle;
-      \end{scope}
-      \begin{scope}
-    \clip \firstcircle;
-    \fill[cyan] \thirdcircle;
-      \end{scope}
-      \draw \firstcircle node[text=black,above] {$A$};
-      \draw \secondcircle node [text=black,below left] {$B$};
-      \draw \thirdcircle node [text=black,below right] {$C$};
-    \end{tikzpicture}
-  \end{document}
-```
-
-
-
-$R_{\text{operators}} \subseteq R_{\text{stakers}}$
-
-
-$r_{s} = \alpha_{\Xi} \cdot (1 - f_0) \cdot d_s$
-
-$r_{o} = \alpha_{\Xi} \cdot (1 - f_0) \cdot d_o +  \alpha_{\Xi} \cdot f_0 \cdot \frac{V}{G} \cdot \sum_{i=1}^{k_u} p(n_i)$
-
-$S = \{ \text{staker}_1, \text{staker}_2, \ldots, \text{staker}_N \}$
-
-
-$S = \{ \text{staker}_1, \text{staker}_2, \ldots \}$
-
-$S = \{ \text{staker}_1, \text{staker}_2, \ldots, \text{staker}_{\text{last}} \}$
-
-$|x|$
 
 
 
