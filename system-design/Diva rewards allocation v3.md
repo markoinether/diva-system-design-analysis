@@ -55,21 +55,21 @@ $s_p$  $=(s_a+s_i)$ - potential shares- all validator shares that the network ca
 
 ### Rewards 
 
-All rewards can be described as set $R_{all}$. This set can be split into two subsets of rewards that are split between Operators and stakers respectively $(R_{operators}=R_{o}, R_{stakers}=R_{s})$ $\in$  $R_{all}$ . 
+All rewards can be described as set $R_{all}$. This set can be split into two subsets of rewards that are split between Operators and stakers respectively $(R_{operators}=R_{os}, R_{stakers}=R_{ss})$ $\in$  $R_{sall}$ . 
 Also the operator reward set is made up of rewards of all individual operators 
-$R_{o} = \{ r_{o_1}, r_{o_2}, \ldots, r_{o_{\mid R_{o}\mid}} \}$
+$R_{os} = \{ r_{o_1}, r_{o_2}, \ldots, r_{o_{\mid R_{o}\mid}} \}$
 
-and all operator rewards could be defined as sum of all these elements like so: 
+and we define all operator rewards $R_o$ as sum of all these elements like so: 
 
- $\sum\limits_{ r_{o_i} \in R_{o}} r_{o_i}$
+ $R_o=\sum\limits_{ r_{o_i} \in R_{os}} r_{o_i}$
 
 The same is true for staker rewards: 
 
-$R_{s} = \{ r_{s_1}, r_{s_2}, \ldots, r_{s_{\mid R_{s}\mid}} \}$
+$R_{ss} = \{ r_{s_1}, r_{s_2}, \ldots, r_{s_{\mid R_{s}\mid}} \}$
 
-and sum of all staker rewards: 
+and where we define the sum of all staker rewards $R_s$ such: 
 
- $\sum\limits_{r_{s_i} \in R_{s}} r_{s_i}$
+ $R_s=\sum\limits_{r_{s_i} \in R_{ss}} r_{s_i}$
 
 operator rewards ratio we define as:
 $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$
@@ -78,14 +78,14 @@ $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$
 #### Rewards distribution
 Rewards are distributed along two axis. 
 
-1. Stakers vs Operators $R_{s}$ vs $R_{o}$
+1. Staker vs Operator rewards distribution  $R_{s}$ vs $R_{o}$
 
 
 ![](https://i.imgur.com/NoQYJ7Q.png)
 
 
 2. All Operator rewards amongst individual operators 
-   $R_{o} = \{ r_{o_1}, r_{o_2}, \ldots, r_{o_{\mid R_{o}\mid}} \}$
+   $R_{os} = \{ r_{o_1}, r_{o_2}, \ldots, r_{o_{\mid R_{o}\mid}} \}$
 
 
 ![](https://i.imgur.com/JDAkavT.png)
@@ -108,7 +108,6 @@ Rewards are distributed along two axis.
 ### Distribution Mechanism requirements 
 
 - system should be self adjusting meaning and should not require manual adjustments
-	- 
 - system should always have enough network capacity defined as either:
 	- minimal value of inactive shares $Min(s_i) \geq k$ 
 	  OR 
@@ -118,7 +117,7 @@ Rewards are distributed along two axis.
 
 ### Focus 
 
-The incentive of a staker to participate in the system is clear. 
+The incentive of a staker to participate in the system is clear, they want to get yield on their capital and are looking for best risk adjusted reward.
 
 We optimize for operators. In a decentralized, collateral based protocol the main protocol bottleneck is in ensuring enough network capacity. 
 
@@ -126,14 +125,14 @@ We optimize for operators. In a decentralized, collateral based protocol the mai
 
 There are two classses of self adjusting mechanisms. 
 
-1. Those directly targeting  $\frac{R_{o}}{R_{all}}$ ratio and adjusting it in real time. System here has one equilibrium, defined by this ratio. 
-2. Those **not** directly targeting   $\frac{R_{o}}{R_{all}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $\frac{R_{o}}{R_{all}}$ ratio can be adjusted on a longer timeframes which effects $n_f$. 
+1. Those directly targeting  $o_r=\frac{R_{o}}{R_{all}}$ ratio and adjusting it in real time. System here has one equilibrium, defined by this ratio. 
+2. Those **not** directly targeting   $o_r=\frac{R_{o}}{R_{all}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $o_r$ ratio can be adjusted on a longer timeframes which effects $n_f$. 
 
 
 ### Mechanisms with variable $o_r$ 
 
 **General mechanism**
-Operator rewards are defined by this function. The function The shape of the function does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $o_r$ ratio. 
+Operator rewards  are defined by this or similar function. Its shape does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $o_r$ ratio. 
 ![| 400](https://i.imgur.com/bULb9BS.png)
 
 
@@ -142,8 +141,7 @@ f(x) = k*\frac{1}{x} *i_b*s_a
 $$
 
 
-We aim to set $k$ is a constant targeting network free capacity, $i_b$ is the base operator reward per share and $s_a$ is the amount of his active shares. It also could be his amount of potential shares, the effects would be the same. 
-Network capacity could be defined in two ways: 
+$k$ is a constant targeting network free capacity, $x$ is a the current network capacity, $i_b$ is the base operator reward per share and $s_a$ is the amount of operator's active shares. $x$ could be defined in two ways: 
 
 $$
 x = s_i \lor x =  n_f  
@@ -152,7 +150,7 @@ $$
 
 
 #### Example 
-In these examples we will ignore the amount of operator's active shares $s_a$ since it is not changing and has no effect. 
+In these examples we will ignore the amount of operator's active shares $s_a$ since it is constant in these examples and has no effect. 
 
 **Operator rewards function**
 We will define network capacity by inactive shares $x = s_i$. The target is to have on average 5000 network shares, thus we set $k = 5000$. Lets look at the effects: 
@@ -169,6 +167,7 @@ f(x) = 5000*\frac{1}{5000}*i_b = i_b
 $$
 
 **Equilibrium change** -> **stake+** -> stakers deploy more capital resulting in network having **lower capacity**
+
 Let's set x to half of its equilibrium value $x = 2500$, meaning we are undershooting the network capacity. The result is  $2*i_b$ meaning at this network state operator earn twice the base operator rewards. This should incentivize new capital to enter the system and push $x$ back to it's equilibrium. 
 
 
@@ -176,6 +175,7 @@ $$
 f(x) = 5000*\frac{1}{2500}*i_b = 2*i_b
 $$
 **Equilibrium change**-> **stake-** -> stakers withdraw capital resulting in network having **higher capacity**
+
 Let's set x to twice its equilibrium value $x = 10000$, meaning we are overshooting the network capacity. The result is  $0.5*i_b$ meaning at this network state operator earn half the base operator rewards. This should incentivize capital to exit the system and push $x$ back to it's equilibrium. 
 
 
@@ -287,6 +287,7 @@ $$
 Now let's observe what happens to $k$ as the equilibrium is broken. 
 
 **Equilibrium change** -> **stake+** -> stakers deploy more capital resulting in network having **lower capacity**
+
 Let's examine what happens in this case.  We know that $i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}}$, thus if new staker comes, the $R_{o}^+$ increases while $s_{p_{all}}$ stays constant. This results from increasing all rewards $R_{all}^+$. Since we are keeping the stable ratio $\displaystyle o_r$ in this class of mechanisms, if rewards increase but the ratio stays, than both operator rewards ${R_{o}}$  and staker rewards $R_{s}$ must increase proportionally. 
 
 
@@ -301,9 +302,8 @@ f(x) =  c*i_{s_p}^+ = k^+
 $$
 These increased operator rewards should incentivize new operators to enter the system or existing operators to deploy new capital and return it to equilibrium state. 
 
-Obeserve that this change is equivalent to 
-
 **NOTICE:** This change is functionally equivalent to operators removing capital, both are lowering the network capacity and are functionally equivalent. In practice, operators would probably remove their ETH from the system (but not necessarily) also to use it somewhere else which would decrease $R_{o}$ as well, however, this change would still necessarily increase $i_{s_p}$ since operator's potential is always strictly larger than his collateral. If this was not the case operator could not operate more than his collateral.  
+
 $$
 i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}^-} => i_{s_p}^+ 
 $$
@@ -338,9 +338,10 @@ $$
 #### Observations 
 
 **$\displaystyle n_f=\frac{s_a}{s_p}$ ratio**
-Notice that any changes in the system caused by changing the amount of stake in the system, or operators necessarily changes this ratio. If new stake comes into the system, it results in more active shares and less potential shares. The reverse is true for operators entering the system. 
+Notice that any changes in the system caused by changing the amount of stake in the system, or operators' collateral necessarily changes this ratio. If new stake comes into the system, it results in more active shares and less potential shares. The reverse is true for operators entering the system. 
 
-e.g. staker deposits 16 eth, this results in activation of 160 shares.  
+**Example**
+staker deposits 16 eth, this results in activation of 160 shares.  
 If at 
 $T_0$:
 $\displaystyle n_f=\frac{s_a}{s_p} = \frac{8000}{10000}=0.8$
