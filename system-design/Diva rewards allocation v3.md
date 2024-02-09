@@ -4,26 +4,28 @@
 	- [[#Definitions#Shares|Shares]]
 	- [[#Definitions#Rewards|Rewards]]
 		- [[#Rewards#Rewards distribution|Rewards distribution]]
-	- [[#Definitions#Mechanism is optimising for|Mechanism is optimising for]]
+	- [[#Definitions#Mechanism needs to be optimising for|Mechanism needs to be optimising for]]
 	- [[#Definitions#Distribution Mechanism requirements|Distribution Mechanism requirements]]
 	- [[#Definitions#Focus|Focus]]
 - [[#Mechanisms|Mechanisms]]
-	- [[#Mechanisms#Mechanisms with variable $R_{o}$ (targeting  $\frac{R_{o}}{R_{s}}$ ratio)|Mechanisms with variable $R_{o}$ (targeting  $\frac{R_{o}}{R_{s}}$ ratio)]]
-		- [[#Mechanisms with variable $R_{o}$ (targeting  $\frac{R_{o}}{R_{s}}$ ratio)#Example|Example]]
-		- [[#Mechanisms with variable $R_{o}$ (targeting  $\frac{R_{o}}{R_{s}}$ ratio)#Observations|Observations]]
-	- [[#Mechanisms#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)|Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)]]
-		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#RpC (Rewards per Collateral) mechanism|RpC (Rewards per Collateral) mechanism]]
-		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Example|Example]]
-		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Observations|Observations]]
-		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Criticisms|Criticisms]]
+	- [[#Mechanisms#Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)|Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)]]
+		- [[#Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)#Example|Example]]
+		- [[#Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)#Observations|Observations]]
+	- [[#Mechanisms#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)|Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)]]
+		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#RpC (Rewards per Collateral) mechanism|RpC (Rewards per Collateral) mechanism]]
+		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Example|Example]]
+		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Observations|Observations]]
+		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Criticisms|Criticisms]]
 			- [[#Criticisms#Large inflow of new operator collateral results in diluting operator profits, while requiring little work|Large inflow of new operator collateral results in diluting operator profits, while requiring little work]]
-		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Positive Effects|Positive Effects]]
+		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Positive Effects|Positive Effects]]
 			- [[#Positive Effects#Decoupling of share allocation & rewards distribution|Decoupling of share allocation & rewards distribution]]
 			- [[#Positive Effects#Does not discriminate small stakers|Does not discriminate small stakers]]
 			- [[#Positive Effects#No preferential treatment for incumbents|No preferential treatment for incumbents]]
 			- [[#Positive Effects#Better prices network resources|Better prices network resources]]
 			- [[#Positive Effects#Simplicity|Simplicity]]
 			- [[#Positive Effects#python code (hide)|python code (hide)]]
+		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#not used|not used]]
+
 
 ## Definitions
 
@@ -68,6 +70,9 @@ $R_{s} = \{ r_{s_1}, r_{s_2}, \ldots, r_{s_{\mid R_{s}\mid}} \}$
 and sum of all staker rewards: 
 
  $\sum\limits_{r_{s_i} \in R_{s}} r_{s_i}$
+
+operator rewards ratio we define as:
+$\displaystyle  o_r = \frac{R_{o}}{R_{all}}$
 
 
 #### Rewards distribution
@@ -121,14 +126,14 @@ We optimize for operators. In a decentralized, collateral based protocol the mai
 
 There are two classses of self adjusting mechanisms. 
 
-1. Those directly targeting  $\frac{R_{o}}{R_{s}}$ ratio and adjusting it in real time. System here has one equilibrium, defined by this ratio. 
-2. Those **not** directly targeting   $\frac{R_{o}}{R_{s}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $\displaystyle \frac{R_{o}}{R_{s}}$ ratio can be adjusted on a longer timeframes which effects $n_f$. 
+1. Those directly targeting  $\frac{R_{o}}{R_{all}}$ ratio and adjusting it in real time. System here has one equilibrium, defined by this ratio. 
+2. Those **not** directly targeting   $\frac{R_{o}}{R_{all}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $\frac{R_{o}}{R_{all}}$ ratio can be adjusted on a longer timeframes which effects $n_f$. 
 
 
-### Mechanisms with variable $R_{o}$ (targeting  $\frac{R_{o}}{R_{s}}$ ratio)
+### Mechanisms with variable $o_r$ 
 
 **General mechanism**
-Operator rewards are defined by this function. The function The shape of the function does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $\frac{R_{o}}{R_{s}}$ ratio. 
+Operator rewards are defined by this function. The function The shape of the function does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $o_r$ ratio. 
 ![| 400](https://i.imgur.com/bULb9BS.png)
 
 
@@ -205,10 +210,10 @@ In this class of mechanisms we are increasing operator rewards by decreasing sta
 
 
 
-### Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)
+### Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)
 
 **General mechanism class description**
-In this class of mechanisms system keeps stable $R_{o}$ and finds equilibrium by splitting rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio. This is the first order fast adjustment, and allows for not needing to adjust $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$ ratio, or for it to be adjusted on a longer timeframe.  The $o_r$ ratio directly translates into changing $n_f$ ratio. 
+In this class of mechanisms system keeps stable $o_r$ and finds equilibrium by splitting rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio. This is the first order fast adjustment, and allows for not needing to adjust $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$ ratio, or for it to be adjusted on a longer timeframe.  The $o_r$ ratio directly translates into changing $n_f$ ratio. 
 
 #### RpC (Rewards per Collateral) mechanism
 
@@ -282,7 +287,7 @@ $$
 Now let's observe what happens to $k$ as the equilibrium is broken. 
 
 **Equilibrium change** -> **stake+** -> stakers deploy more capital resulting in network having **lower capacity**
-Let's examine what happens in this case.  We know that $i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}}$, thus if new staker comes, the $R_{o}^+$ increases while $s_{p_{all}}$ stays constant. This results from increasing all rewards $R_{all}^+$. Since we are keeping the stable ratio $\displaystyle \frac{R_{o}}{R_{s}}$ in this class of mechanisms, if rewards increase but the ratio stays, than both operator rewards ${R_{o}}$  and staker rewards $R_{s}$ must increase proportionally. 
+Let's examine what happens in this case.  We know that $i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}}$, thus if new staker comes, the $R_{o}^+$ increases while $s_{p_{all}}$ stays constant. This results from increasing all rewards $R_{all}^+$. Since we are keeping the stable ratio $\displaystyle o_r$ in this class of mechanisms, if rewards increase but the ratio stays, than both operator rewards ${R_{o}}$  and staker rewards $R_{s}$ must increase proportionally. 
 
 
 
@@ -307,7 +312,7 @@ $$
 
 
 **Equilibrium change**-> **stake-** -> stakers withdraw capital resulting in network having **higher capacity**
-Let's examine what happens in this case.  We know that $i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}}$, thus if capital leaves, the $R_{o}^-$ decreases while $s_{p_{all}}$ stays constant. This results from decreasing all rewards $R_{all}^-$. Since we are keeping the stable ratio $\displaystyle \frac{R_{o}}{R_{s}}$ in this class of mechanisms, if rewards decrease but the ratio stays, than both operator rewards ${R_{o}}$ and staker rewards $R_{s}$ must decrease proportionally. 
+Let's examine what happens in this case.  We know that $i_{s_p} = \displaystyle \frac{R_{o}}{s_{p_{all}}}$, thus if capital leaves, the $R_{o}^-$ decreases while $s_{p_{all}}$ stays constant. This results from decreasing all rewards $R_{all}^-$. Since we are keeping the stable ratio $\displaystyle o_r$ in this class of mechanisms, if rewards decrease but the ratio stays, than both operator rewards ${R_{o}}$ and staker rewards $R_{s}$ must decrease proportionally. 
 
 
 
