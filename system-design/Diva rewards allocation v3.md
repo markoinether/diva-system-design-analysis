@@ -128,24 +128,26 @@ There are two classses of self adjusting mechanisms.
 ### Mechanisms with variable $R_{o}$ (targeting  $\frac{R_{o}}{R_{s}}$ ratio)
 
 **General mechanism**
-Operator rewards are defined by this function. The function The shape of the function does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. 
-
-
-
-$$
-f(x) = k*\frac{ r_{o_x}}{\sum\limits_{ r_{o_i} \in R_{o}} r_{o_i}}*i_b*s_a
-$$
+Operator rewards are defined by this function. The function The shape of the function does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $\frac{R_{o}}{R_{s}}$ ratio. 
 ![| 400](https://i.imgur.com/bULb9BS.png)
 
-We aim to set $k$ is a constant targeting network free capacity, $i_b$ is the base operator reward and $s_a$ is the amount of his active shares. It also could be his amount of potential shares, the effects would be the same. 
+
+$$
+f(x) = k*\frac{1}{x} *i_b*s_a
+$$
+
+
+We aim to set $k$ is a constant targeting network free capacity, $i_b$ is the base operator reward per share and $s_a$ is the amount of his active shares. It also could be his amount of potential shares, the effects would be the same. 
 Network capacity could be defined in two ways: 
 
 $$
 x = s_i \lor x =  n_f  
 $$
 
+
+
 #### Example 
-In these examples we will ignore the amount of operator's active shares since it has no effect. 
+In these examples we will ignore the amount of operator's active shares $s_a$ since it is not changing and has no effect. 
 
 **Operator rewards function**
 We will define network capacity by inactive shares $x = s_i$. The target is to have on average 5000 network shares, thus we set $k = 5000$. Lets look at the effects: 
@@ -490,3 +492,10 @@ plt.show()
 
 ```
 
+
+#### not used 
+
+
+$$
+f(x) = k*\frac{ r_{o_x}}{\sum\limits_{ r_{o_i} \in R_{o}} r_{o_i}}*i_b*s_a
+$$
