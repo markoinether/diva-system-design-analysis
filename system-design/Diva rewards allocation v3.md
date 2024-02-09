@@ -15,10 +15,15 @@
 		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#RpC (Rewards per Collateral) mechanism|RpC (Rewards per Collateral) mechanism]]
 		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Example|Example]]
 		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Observations|Observations]]
-		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Positive Effects|Positive Effects]]
 		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Criticisms|Criticisms]]
 			- [[#Criticisms#Large inflow of new operator collateral results in diluting operator profits, while requiring little work|Large inflow of new operator collateral results in diluting operator profits, while requiring little work]]
-			- [[#Criticisms#python code (hide)|python code (hide)]]
+		- [[#Mechanisms with stable $R_{o}$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Positive Effects|Positive Effects]]
+			- [[#Positive Effects#Decoupling of share allocation & rewards distribution|Decoupling of share allocation & rewards distribution]]
+			- [[#Positive Effects#Does not discriminate small stakers|Does not discriminate small stakers]]
+			- [[#Positive Effects#No preferential treatment for incumbents|No preferential treatment for incumbents]]
+			- [[#Positive Effects#Better prices network resources|Better prices network resources]]
+			- [[#Positive Effects#Simplicity|Simplicity]]
+			- [[#Positive Effects#python code (hide)|python code (hide)]]
 
 ## Definitions
 
@@ -38,7 +43,7 @@ Also we will treat these two roles separately for the sake of simplicity of the 
 shares - Validator key shares, representing shards of a validator key
 $s_a$ - active shares - shares already active within the network, assigned as a part of a specific validator
 $s_i$ - inactive shares - shares that could be potentially allocated based on available collateral   
-$s_p$  $=(s_a+s_i)$ - potential shares- all validator shares that the network can support (including active ones) if all collateral within the system had allocated shares, can be thought of as network capacity. 
+$s_p$  $=(s_a+s_i)$ - potential shares- all validator shares that the network can support (including active ones) if all collateral within the system were allocated, then $s_p=s_a$, thus can be thought of as network capacity. 
 
 
  $n_f = NetworkFullness = s_a/s_p$ -  ratio of active shares vs potential shares describing network fullness or capacity
@@ -84,19 +89,20 @@ Rewards are distributed along two axis.
 
 
 
-### Mechanism is optimising for 
+### Mechanism needs to be optimising for 
 
-- Network Always needs to have f**ree network capacity**
+- Network Always needs to have **free network capacity**
 	- reasons
 		- to allow new stakers to come into the system 
 		- to ensure randomness is conserved when distributing validator key shares amongst operators 
-- **Operator rewards** 
+- **Fair operator rewards** 
 	- reasons
-		- If a Staker-non-operator wants stake with DIVA, network needs to have enough capacity to 
+		- If a Staker-non-operator wants stake with DIVA, network needs to have enough operator capacity
+		- high operator rewards lower utility of stakers, the major system stakeholders  
 
 ### Distribution Mechanism requirements 
 
-- system should be self adjusting meaning: 
+- system should be self adjusting meaning and should not require manual adjustments
 	- 
 - system should always have enough network capacity defined as either:
 	- minimal value of inactive shares $Min(s_i) \geq k$ 
@@ -131,7 +137,7 @@ f(x) = k*\frac{ r_{o_x}}{\sum\limits_{ r_{o_i} \in R_{o}} r_{o_i}}*i_b*s_a
 $$
 ![| 400](https://i.imgur.com/bULb9BS.png)
 
-where we aim to set $k$ is a constant targeting network free capacity, $i_b$ is the base operator reward and $s_a$ is the amount of his active shares. It also could be his amount of potential shares, the effects would be the same. 
+We aim to set $k$ is a constant targeting network free capacity, $i_b$ is the base operator reward and $s_a$ is the amount of his active shares. It also could be his amount of potential shares, the effects would be the same. 
 Network capacity could be defined in two ways: 
 
 $$
@@ -325,7 +331,9 @@ $$
 #### Observations 
 
 **$\displaystyle n_f=\frac{s_a}{s_p}$ ratio**
-Notice that any changes in the system caused by changing the amount of stake in the system, or operators necessarily changes this ratio. If new stake comes into the system, it results in more active shares and less potential shares. The reverse is true for operators entering the system. e.g. staker deposits 16 eth, this results in activation of 160 shares.  
+Notice that any changes in the system caused by changing the amount of stake in the system, or operators necessarily changes this ratio. If new stake comes into the system, it results in more active shares and less potential shares. The reverse is true for operators entering the system. 
+
+e.g. staker deposits 16 eth, this results in activation of 160 shares.  
 If at 
 $T_0$:
 $\displaystyle n_f=\frac{s_a}{s_p} = \frac{8000}{10000}=0.8$
@@ -339,7 +347,7 @@ Where is this extra operator reward coming from if we are keeping operator rewar
 - From the new staked funds. Stakers still get same yield but suddenly operators are running more validators, so there is more rewards to go around. We are keeping constant only the operator rewards ratio $o_r$, not the $R_o$.  
 
 **Operator profit is fully determined by the market**
-From the operator reward function $f(x)$ and the examples it should be clear that the operator profit is fully determined by the market, given it is high enough so that the equilibrium of operator profits as determined by the market is reached at lower than full network capacity $n_f=1$. We should aim to reach this equilibrium at $n_f=0.7$ or similar. 
+From the operator reward function $f(x)$ and the examples it should be clear that the operator profit is fully determined by the market, given it is high enough so that the equilibrium is reached at lower than full network capacity $n_f=1$. We should aim to reach this equilibrium at $n_f=0.7$ or similar. 
  
 **Operator profit is capped**
 Even though individual operator's rewards are fully determined by the market, we can easily observe that there is some max operator profit which is reached when network is running at full network capacity $n_f=1$. We need to make sure that operators' profit are sufficient at much lower capacity, i.e. if the network capacity is 80% full.  
@@ -349,21 +357,6 @@ Operator reward function $f(x)$ implies that increase of $o_r$ increases his rew
 Thus these two variables $\displaystyle  o_r$ changes $n_f$ are inversely proportional. 
 
 $o_r \propto \frac{1}{n_f}$
-
-#### Positive Effects 
-
-(not finished)
-
-> Simplicity 
-> Simple to reason about & implement
-> 
-> Decoupleing of share allocation & rewards distribution 
-> Removes incentive to hunt for shares 
-> 
-> Does not discriminate small stakers 
-> 
-> Better prices network resources 
-> 
 #### Criticisms 
 
 ##### Large inflow of new operator collateral results in diluting operator profits, while requiring little work 
@@ -384,28 +377,66 @@ This will not be possible since fast collateral deposits & withdrawals need to b
 
 **Even if fast adding / removing of collateral is not possible isn't it still a problem?**
 *Rewards stealing angle* 
-Depends on the assumptions. The question is how much more expensive is it to operate 100 vs 101 vs 1000 shares? 
+Only if network prices resources incorrectly and $resources(s_i)$ $\not\sim$ $resources(s_a)$. 
+The question is how much more expensive is it to operate 100 vs 101 vs 1000 shares? 
 By have a large amount of $s_i$ in the network, he will get assigned shares in new validators almost immediately. 
 If we assume that majority of the operator's costs consists of his collateral (95%) and his operational setup costs(all except paying for computation & bandwidth), such as paying for personal & setting up the machines & maintenance (4%) it does not really matter if an operator has large amounts of inactive shares. He has been already forced to undergo 99% of his costs by providing collateral and setting up his machines and the system prices this resource correctly by pricing $s_p$ and not $s_a$. 
 
 If on the other hand the operator's operational costs grow significantly with each new share he operates, the system is pricing this resource incorrectly. In that case, $s_i$ and $s_a$ should be treated separately and $s_i$ given less weight in the rewards calculation than $s_a$. 
 
-> -> What can we assume are the marginal cost of operating n+1 share? 
+> question for prada -> What can we assume are the marginal cost of operating n+1 share? 
 
-NOTE: Rewards stealing is not unique to this paradigm, but happens also under $s_a$ paradigm. The timeframe in $s_a$ is shorter. 
+NOTE: Rewards stealing is not unique to this paradigm, but happens also under $s_a$ paradigm as well. The main difference is that the timeframe in $s_a$ paradigm is shorter, since besides "warming up" period operator must wait for his shares $s_i$ to get allocated capital.  
+
+**Rewards can be considered being "stolen" only if the operator's resources are priced incorrectly.** 
+If operator's costs for $s_i$ are indeed equal to 99% of $s_a$, there is no stealing going on. Operator is simply providing valuable resources to the network and getting paid for it. If indeed operator is getting out of the system more than he is contributing e.g. $s_i=0.7s_a$ he would be stealing resources. We should have a rough idea regarding this, if the difference between $s_i$ and $s_a$ is significant, we can indeed price them differently. The general mechanism would work the same. 
+
+**Takeaway**: 
+It is not clear that coming of large collateral means he is "stealing" rewards. We actually want to encourage this behaviour, since the first order effect is that network has more capacity and the second order effect is that $o_r$ can be lowered and stakers could be made more profitable. 
+
 
 
 *Network domination attack*
 By this behaviour operator could lower the profitability of other operators so much, that their operation becomes unprofitable and they are forced to leave the network. This does not seem likely if we assume that the marginal cost of continuing ongoing operation is small. 
-Even if we don't this network domination is possible under any rewards allocation mechanism, since if continuing running the operation is unprofitable for rational stakers, the attacker must be doing this at a loss, hence does not care about rewards. 
+Even if we don't assume this network domination is possible under any rewards allocation mechanism that has variable operator rewards, since if continuing running the operation is unprofitable for rational stakers, the attacker must be doing this at a loss, hence does not care about rewards. 
 **Generalization**
 *Any mechanism which adjusts operator rewards based on network conditions is vulnerable to this attack.*
 
 > -> If this is an issue we can have minimal operator rewards. 
 
 
-**Is this behaviour unique to this mechanism?**
-No
+
+#### Positive Effects 
+
+##### Decoupling of share allocation & rewards distribution 
+All "share hunting" strategies are rendered useless. The whole host of complexity & optimalization where sophisticated large players launch multiple operators and then consolidate them into one are removed. 
+Any behaviour such as this is detrimental the the network and overall welfare it generates. Players are forced to either take suboptimal yield or partake in "share hunting" strategy of some kind. Either of these strategies is costly to the players, in terms of opportunity cost and optimalization cost respectively. It is also costly to the network overall. 
+
+**Generalization**
+> *Under any reward distribution mechanism, where $s_a$ carries higher reward than $s_i$ it is rational for operators to hunt for shares, given their costs are lower than their increase in profit.* 
+
+Note that requiring larger collateral per share for the first $k$ shares(collateral triangles) does not solve the issue, since this is only locking the collateral, which could be retrieved and allocated into fever operators at some future time.  
+
+##### Does not discriminate small stakers
+Share allocation is a lottery mechanism. Operator's $o_x$ chance of getting a share allocation in any given round is $\displaystyle  \displaystyle \frac {s_{i_{x}}} {s_{i_{all}}}$. Thus if we have a lottery with large number of tickets (large $s_{i_{all}}$) and operator is small thus have few of them (small ${s_{i_{x}}}$) his chance of receiving validator share in any given round is close to zero as can be seen from the ratio. We can already see this in Etherum stakers where median profit of small stakers is significantly lower than large ones, due to the lottery in block production & MEV rewards. 
+Rewarding operator based on their $s_p$ removes this lottery element completely, making everyone on equal footing and not further discouraging small stakers whose operational costs are higher anyway from participating. 
+
+##### No preferential treatment for incumbents
+In this mechanism new operators after all of their shares "warmed up" get exact same rewards as the old ones. This is not the case if we do not price $s_i$. In mechanisms where $s_i$ is not priced, incumbents are heavily favored. This has the effect of discouraging new large operators from participating or forces them to employ some flavour of "hunting shares" strategy.
+
+##### Better prices network resources 
+Any system should try to price resources it requires as correctly as possible to achieve better overall welfare. Our is no different. 
+The good question to ask is how much cheaper is it for operator to run $s_i$ when compared to $s_a$ ? 
+It is definitely more costly, but is the difference significant?  
+If we assume that majority of the operator's costs consists of his collateral (95%) and his operational setup costs(all except paying for computation & bandwidth), such as paying for personal & setting up the machines & maintenance (4%).
+At the point of having $s_i$ he has been already forced to undergo 99% of his costs by providing collateral and setting up his machines and the system prices this resource better by pricing $s_p$ than $s_a$. 
+In fact the correct way would be to price $s_i=$  $\frac{99}{100}s_a$, however if the difference between the costs they infer is not significant it is not worth the added complexity. 
+Also note that large operators who theoretically could benefit from this mechanism more since they could deposit large amounts of capital would be probably worse of than small stakers. The reason for this is that if you are running a large staking operation, your marginal costs of operating the next share (computation & bandwidth) would be much smaller as a ratio of overall costs than for a small operator, since most of the operational costs are fixed(personnel, setup). 
+
+If it turns out that real cost ratio is instead of  $s_i=$  $\frac{99}{100}s_a$, closer to  $s_i=$  $\frac{70}{100}s_a$, than it may make sense to price these two resources differently. However it still holds that it is wanted to price $s_i$. 
+
+##### Simplicity
+By treating all potential shares in the system as equals, we mitigates large amount of issues mentioned above, without introducing any additional complexity. It actually makes the share calculation formula simpler than rewarding $s_a$ since system does need to keep track of when do shares get activated. 
 
 
 
