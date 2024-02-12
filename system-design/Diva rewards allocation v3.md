@@ -8,9 +8,12 @@
 	- [[#Definitions#Distribution Mechanism requirements|Distribution Mechanism requirements]]
 	- [[#Definitions#Focus|Focus]]
 - [[#Mechanisms|Mechanisms]]
-	- [[#Mechanisms#Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)|Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)]]
-		- [[#Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)#Example|Example]]
-		- [[#Mechanisms with variable $o_r$ (targeting  $\frac{R_{o}}{R_{all}}$ ratio)#Observations|Observations]]
+	- [[#Mechanisms#Mechanisms with variable $o_r$|Mechanisms with variable $o_r$]]
+		- [[#Mechanisms with variable $o_r$#Example|Example]]
+		- [[#Mechanisms with variable $o_r$#Observations|Observations]]
+		- [[#Mechanisms with variable $o_r$#Exploring harmful equilibria|Exploring harmful equilibria]]
+			- [[#Exploring harmful equilibria#Example|Example]]
+				- [[#Example#Mitigating negative effects|Mitigating negative effects]]
 	- [[#Mechanisms#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)|Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)]]
 		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#RpC (Rewards per Collateral) mechanism|RpC (Rewards per Collateral) mechanism]]
 		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Example|Example]]
@@ -25,7 +28,6 @@
 			- [[#Positive Effects#Simplicity|Simplicity]]
 			- [[#Positive Effects#python code (hide)|python code (hide)]]
 		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#not used|not used]]
-
 
 ## Definitions
 
@@ -55,7 +57,7 @@ $s_p$  $=(s_a+s_i)$ - potential shares- all validator shares that the network ca
 
 ### Rewards 
 
-All rewards can be described as set $R_{all}$. This set can be split into two subsets of rewards that are split between Operators and stakers respectively $(R_{operators}=R_{os}, R_{stakers}=R_{ss})$ $\in$  $R_{sall}$ . 
+All rewards can be described as set $R_{all}$. This set can be split into two subsets of rewards that are split between Operators and stakers respectively $(R_{operator\ set}=R_{os}, R_{staker\ set}=R_{ss})$ $\in$  $R_{sall}$ . 
 Also the operator reward set is made up of rewards of all individual operators 
 $R_{os} = \{ r_{o_1}, r_{o_2}, \ldots, r_{o_{\mid R_{o}\mid}} \}$
 
@@ -71,7 +73,10 @@ and where we define the sum of all staker rewards $R_s$ such:
 
  $R_s=\sum\limits_{r_{s_i} \in R_{ss}} r_{s_i}$
 
-operator rewards ratio we define as:
+and $R_{all}$ are all rewards in the system, defined as: 
+$R_{all} = R_o + R_s$ 
+
+operator rewards ratio is the ratio of all operator rewards divided by all rewards:
 $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$
 
 
@@ -98,7 +103,7 @@ Rewards are distributed along two axis.
 
 - Network Always needs to have **free network capacity**
 	- reasons
-		- to allow new stakers to come into the system 
+		- to allow new stakers to come into the system and enough capacity to take new stake.
 		- to ensure randomness is conserved when distributing validator key shares amongst operators 
 - **Fair operator rewards** 
 	- reasons
@@ -117,16 +122,16 @@ Rewards are distributed along two axis.
 
 ### Focus 
 
-The incentive of a staker to participate in the system is clear, they want to get yield on their capital and are looking for best risk adjusted reward.
+The incentive of a staker to participate in the system is clear, they want to get yield on their capital and are looking for best risk adjusted return.
 
-We optimize for operators. In a decentralized, collateral based protocol the main protocol bottleneck is in ensuring enough network capacity. 
+In these reward allocation mechanism we are trying to find the best mechanism to distribute operator rewards. In a decentralized, collateral based protocol the main protocol bottleneck is in ensuring enough network capacity. 
 
 ## Mechanisms 
 
 There are two classses of self adjusting mechanisms. 
 
 1. Those directly targeting  $o_r=\frac{R_{o}}{R_{all}}$ ratio and adjusting it in real time. System here has one equilibrium, defined by this ratio. 
-2. Those **not** directly targeting   $o_r=\frac{R_{o}}{R_{all}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $o_r$ ratio can be adjusted on a longer timeframes which effects $n_f$. 
+2. Those **Not** directly targeting   $o_r=\frac{R_{o}}{R_{all}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $o_r$ ratio can be adjusted on a longer timeframes(months / years), or not adjusted at all. 
 
 
 ### Mechanisms with variable $o_r$ 
@@ -137,11 +142,17 @@ Operator rewards  are defined by this or similar function. Its shape does not ne
 
 
 $$
-f(x) = k*\frac{1}{x} *i_b*s_a
+f(x) = k*\frac{1}{x} *i_s*s_a
 $$
 
 
-$k$ is a constant targeting network free capacity, $x$ is a the current network capacity, $i_b$ is the base operator reward per share and $s_a$ is the amount of operator's active shares. $x$ could be defined in two ways: 
+$k$ is a constant targeting network free capacity, $x$ is a the current network capacity, $i_s$ is the base validator reward per share and $s_a$ is the amount of operator's active shares. $i_s$ is defined as the current validator reward $i_v$ divided by $v_s$, the number of shares a validator is made up of. 
+
+$$
+i_s = \frac{i_v}{v_s}
+$$
+
+$x$ could be defined in two ways: 
 
 $$
 x = s_i \lor x =  n_f  
@@ -156,41 +167,41 @@ In these examples we will ignore the amount of operator's active shares $s_a$ si
 We will define network capacity by inactive shares $x = s_i$. The target is to have on average 5000 network shares, thus we set $k = 5000$. Lets look at the effects: 
 
 $$
-f(x) = 5000*\frac{1}{x}*i_b
+f(x) = 5000*\frac{1}{x}*i_s
 $$
 **Equilibrium**
-The equilibrium is reached when inactive shares $x = 5000$. As we can see below, $k$ and $x$ cancel out and we are left only with $i_b$ base operator rewards. 
+The equilibrium is reached when inactive shares $x = 5000$. As we can see below, $k$ and $x$ cancel out and we are left only with $i_s$ base operator rewards. 
 
 
 $$
-f(x) = 5000*\frac{1}{5000}*i_b = i_b
+f(x) = 5000*\frac{1}{5000}*i_s = i_s
 $$
 
 **Equilibrium change** -> **stake+** -> stakers deploy more capital resulting in network having **lower capacity**
 
-Let's set x to half of its equilibrium value $x = 2500$, meaning we are undershooting the network capacity. The result is  $2*i_b$ meaning at this network state operator earn twice the base operator rewards. This should incentivize new capital to enter the system and push $x$ back to it's equilibrium. 
+Let's set x to half of its equilibrium value $x = 2500$, meaning we are undershooting the network capacity. The result is  $2*i_s$ meaning at this network state operator earn twice the base operator rewards. This should incentivize new capital to enter the system and push $x$ back to it's equilibrium. 
 
 
 $$
-f(x) = 5000*\frac{1}{2500}*i_b = 2*i_b
+f(x) = 5000*\frac{1}{2500}*i_s = 2*i_s
 $$
 **Equilibrium change**-> **stake-** -> stakers withdraw capital resulting in network having **higher capacity**
 
-Let's set x to twice its equilibrium value $x = 10000$, meaning we are overshooting the network capacity. The result is  $0.5*i_b$ meaning at this network state operator earn half the base operator rewards. This should incentivize capital to exit the system and push $x$ back to it's equilibrium. 
+Let's set x to twice its equilibrium value $x = 10000$, meaning we are overshooting the network capacity. The result is  $0.5*i_s$ meaning at this network state operator earn half the base operator rewards. This should incentivize capital to exit the system and push $x$ back to it's equilibrium. 
 
 
 $$
-f(x) = 5000*\frac{1}{10000}*i_b = 0.5*i_b
+f(x) = 5000*\frac{1}{10000}*i_s = 0.5*i_s
 $$
 
 
 #### Observations 
 
-**$i_b$ needs to be set correctly** 
-We can see that the mechanism is trying to push the system towards some base operator reward $i_b$. Thus the effectivness of the mechanism hinges on correctly guessing what this $i_b$ should be. This could be very hard since the reward operators expect can change in time as new options of using their resources emerge and old ones vanish. Think of the launch of yet another staking protocol with juicy token subsidy that makes operators' mouth water, withdraw their capital and deploy it into this new shiny toy. 
+**$i_s$ needs to be set correctly** 
+We can see that the mechanism is trying to push the system towards some base operator reward $i_s$. Thus the effectivness of the mechanism hinges on correctly guessing what this $i_s$ should be. This could be very hard since the reward operators expect can change in time as new options of using their resources emerge and old ones vanish. Think of the launch of yet another staking protocol with juicy token subsidy that makes operators' mouth water, withdraw their capital and deploy it into this new shiny toy. 
 
-**System can hold harmful equilibrium**
-Notice that operator rewards increase as there is less network capacity. If operator has already deployed majority of his capital within the system, it is more advantageous for him not to deploy more capital as this lowers his return on the capital already deployed. Under the network state where majority of available capital is held by operators already participating in the system the equilibrium is that network will be held at artificially low free capacity, while operators are profiting from the boosted rewards. The only way how to break away from this equilibrium is by new players entering the system who have no or low network participation, thus by pushing the $i_b$ down their losses are minimal or nonexistent. 
+**System can hold harmful equilibrium (explored in depth in the next section)**
+Notice that operator rewards increase as there is less network capacity. If operator has already deployed majority of his capital within the system, it is more advantageous for him not to deploy more capital as this lowers his return on the capital already deployed. Under the network state where majority of deployable capital is held by operators already participating in the system the equilibrium is that network will be held at artificially low free capacity, while operators are profiting from the boosted rewards. The only way how to break away from this equilibrium is by new players entering the system who have no or low network participation, thus by pushing the $i_s$ down their losses are minimal or nonexistent. 
 
 This equilibrium works even if we discount operator's own inactive shares from $x$ so that he is not directly decreasing his own profitability by introducing more $s_i$ into the system but only that of others. 
 Even if we do this, operators enter classical prisoner's dillema in which cooperation is much more profitable than defection. At least for the big players who are the ones mainly determining this equilibrium in the first place. 
@@ -205,6 +216,91 @@ Moreover, this equilibrium does not only make stakers overpay for operators' ser
 In this class of mechanisms we are increasing operator rewards by decreasing staker rewards. If we assume there might be large variance in the stakers' profit it results in arguably inferior product for the stakers. Stakers are investors whose preference is usually predictable yield. This it makes the overall staking product of the protocol worse. 
 
 
+#### Exploring harmful equilibria 
+
+##### Example
+**Base reward function**
+
+$$
+f(x) = k*\frac{1}{x} *i_s*s_a
+$$
+
+Let's have 5 large player currently contributing 70% of the network collateral. Let's take operator one $o_1$ who has already allocated 80% of his capital. Let's explore his profit $P_{1}$. 
+
+His profitability at $T_0$ is  $f(x)_{T_0}$ = $P_{1T_0}$ Let's say the network state is at a low capacity where here receives some multiple $\frac{k}{x}$ of rewards. Actions he can do is deposit new capital into the system and increase his $s_a$ or do nothing. Also for now, we can ignore  the base validator reward per share  $i_s$ since it is constant and doesn't not affect the function. Let's focus on how the $o_1$'s reward multiple $m$ changes based on his action defined as $m=\frac{k}{x}*s_a$
+Since everything else is constant, the change in his reward equals the change in the multiple:
+
+$$
+\Delta P_{1} = \Delta m = \Delta \Big(\frac{k}{x}*s_a\Big)
+$$
+
+Now let's explore the change in the profits of $o_1$ as he deposits new shares into the system from $T_0$ to $T_1$ - shares get deposited into the system: 
+$$
+\Delta P_{1} = P_{1T_1} - P_{1T_0}
+$$
+it follows that if  $P_{1T_1} > P_{1T_0}$ than $o_1$ profits increased. Let's have $P_{1T_0}$ as a base case and see what happens if $o_1$ deposits collateral in value of $n$ new shares. At the time his shares become active, but are not yet assigned, he is purely worse of: 
+
+$$
+\frac{k}{x+n}*s_a
+$$
+We can observe that that is purely based on the size of $n$ in relation to $x$, the larger the $n$ the more of a difference it makes. If we set $n$ to be large let's say the same as  $x$ than the operator is lowering his profits by half.  
+
+$$
+\frac{k}{x+x}*s_a = \frac{k}{2x}*s_a=0.5*\Big(\frac{k}{x}*s_a\Big)
+$$
+Is this realistic? At low free network capacity it certainly is. Remember $x$ is defined as a free network capacity, or a sum of $s_i$. 
+
+
+Now let's explore the change in the profits of $o_1$ as he deposits new shares into the system from $T_1$ to $T_2$ - deposited shares get allocated: 
+$$
+\frac{k}{x}*(s_a+n)
+$$
+If we assume that $x$ is not changing, and all $o_1$'s shares get allocated, his profit will clearly increase. The magnitude of the increase depends on the size difference between $s_a$ and $n$. With a large operator who already has large amount of allocated shares $s_a$ their ratio of $s_a$ to $n$ could easily be 25 to 1. If so the overall $o_1$'s profit would increase only by 4%. 
+
+$$
+\frac{k}{x}*(s_a+0.04s_a) =1.04*\Big(\frac{k}{x}*s_a\Big)
+$$
+Now let's observe. At time $T_1$ when operator $o_1$ deposits more collateral, he decreases his profits by half. At some future time $T_2$ when his newly deposited collateral gets fully allocated it will result in a 4% increase. 
+
+
+![|1200](https://i.imgur.com/653FBga.png)
+
+Edit the file at https://excalidraw.com/#room=c8cd92a5d604d5d9996b,rFHOaLbb5UNoZMKmD2BWtg
+
+Does it make sense for operator to allocate shares? 
+It does only if it increases $o_1$'s overall profit. These could be defined as an integral of $o_1$ profits integrated over a time period $T_n$. The shorter his timeframe the larger his chance of being less profitable as if not allocated anything. Operators start earning only after some future period $T_n$ at which the losses from the ($T_1, T_2)$ period are equal to the gains from ($T_2, T_n)$. 
+
+$$
+f(T_0)*T_n = \int_{T_0}^{T_n} f(x) \,dx
+$$
+Thus we can calculate this $T_n$ time like so: 
+
+$$
+T_n = \frac{\int_{T_0}^{T_n} f(x) \,dx}{f(T_0)}
+$$
+
+To summarize, operator is experiencing immediate loss for uncertain gains in the future. 
+
+So far, we have assumed that all of the operator's shares would get allocated in time. Also, that other operators would not react to this behaviour. 
+If we think about the game being played here, it turns into a classic prisoner's dilema. Large allocated operator are watching each other and if one starts allocating capital the rest will join. However all of them know that allocating capital decreases profitably instantly & dramatically for everyone so anytime the network is at low capacity the equilibrium is for none of big players to defect. They have much to loose and not much to gain. 
+
+
+###### Mitigating negative effects 
+The equilibrium described above is problematic. 
+
+- Individual operator's $s_i$ would not be counted towards his constant $x$, thus if he is adding additional collateral, his share price is not affected
+	- equilibrium of keeping low $s_i$ across the big players still stands (see paragraph above)
+	- every operator now has a different multiple to calculate his reward, this is a nightmare from system complexity perspective
+	- incentivizes operators to create operator pools!
+- rewards mulitiplier could be limited (it would move only +- 30%)
+	- This could be done does not solve the issue only sets the limits differently 
+	- It also defeats the purpose of adjusting rewards to incentivize free capacity in the first place. 
+
+
+This effect cannot really be mitigated. 
+
+**Generalization:**
+> Under any mechanism, where operators can increase their rewards by cooperating, there is a large incentive to do so.
 
 
 
@@ -214,6 +310,9 @@ In this class of mechanisms we are increasing operator rewards by decreasing sta
 
 **General mechanism class description**
 In this class of mechanisms system keeps stable $o_r$ and finds equilibrium by splitting rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio. This is the first order fast adjustment, and allows for not needing to adjust $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$ ratio, or for it to be adjusted on a longer timeframe.  The $o_r$ ratio directly translates into changing $n_f$ ratio. 
+
+**Addressing harmful equilibria from above**
+This class of mechanisms isn't prone to the same class of harmful equilibria as explored above. This is because of the constant $o_r$ operators as a group cannot reach higher profits by cooperating. This is so because in these mechanisms any additional collateral being deposited by an operator is only causing rewards redistribution amongst operators and is zero sum with respect to the whole operator rewards set $R_o$.
 
 #### RpC (Rewards per Collateral) mechanism
 
@@ -503,5 +602,5 @@ plt.show()
 
 
 $$
-f(x) = k*\frac{ r_{o_x}}{\sum\limits_{ r_{o_i} \in R_{o}} r_{o_i}}*i_b*s_a
+f(x) = k*\frac{ r_{o_x}}{\sum\limits_{ r_{o_i} \in R_{o}} r_{o_i}}*i_s*s_a
 $$
