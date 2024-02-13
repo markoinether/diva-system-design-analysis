@@ -1,5 +1,6 @@
 # Diva rewards allocation v3
 
+- [Overview](#Overview)
 - [Definitions](#Definitions)
 	- [Shares](#Shares)
 	- [Rewards](#Rewards)
@@ -51,12 +52,12 @@ Also we will treat these two roles separately for the sake of simplicity of the 
 $shares$ - Validator key shares, representing shards of a validator key
 $s_a$ - active shares - shares already active within the network, assigned as a part of a specific validator
 $s_i$ - inactive shares - shares that could be potentially allocated based on available collateral   
-$s_p$  $=(s_a+s_i)$ - potential shares- all validator shares that the network can support (including active ones) if all collateral within the system were allocated, then $s_p=s_a$, thus can be thought of as network capacity. 
+$s_p$  $=(s_a+s_i)$ - potential shares - all validator shares that the network can support (including active ones) if all collateral within the system were allocated, then $s_p=s_a$, thus can be thought of as network capacity. 
 
 
- $n_f = NetworkFullness = s_a/s_p$ -  ratio of active shares vs potential shares describing network fullness or capacity
-	- $\lim_{n_f\to 1}$ (network has **low network capacity(randomness)** -> low amount of inactive shares)
-	-  $\lim_{n_f\to 0}$  (network has **large network capacity(randomness)** -> large amount of inactive shares)
+ $n_f = NetworkFullness = s_{a_{all}}/s_{p_{all}}$ -  ratio of active shares vs potential shares describing network fullness or capacity
+	- $\lim_{n_f\to 1}$ (network has **low network capacity** -> low amount of inactive shares)
+	-  $\lim_{n_f\to 0}$  (network has **large network capacity** -> large amount of inactive shares)
 
 
 ### Rewards 
@@ -81,6 +82,7 @@ and $R_{all}$ are all rewards in the system, defined as:
 $R_{all} = R_o + R_s$ 
 
 operator rewards ratio is the ratio of all operator rewards divided by all rewards:
+
 $\displaystyle  o_r = \frac{R_{o}}{R_{all}}$
 
 
@@ -108,7 +110,7 @@ Rewards are distributed along two axis.
 - Network Always needs to have **free network capacity**
 	- reasons
 		- to allow new stakers to come into the system and enough capacity to take new stake.
-		- to ensure randomness is conserved when distributing validator key shares amongst operators 
+		- to ensure it is costly for an attacker to break randomness when distributing validator key shares amongst operators 
 - **Fair operator rewards** 
 	- reasons
 		- If a Staker-non-operator wants stake with DIVA, network needs to have enough operator capacity
@@ -132,7 +134,7 @@ In these reward allocation mechanism we are trying to find the best mechanism to
 
 ## Mechanisms 
 
-There are two classses of self adjusting mechanisms. 
+There are two classes of self adjusting mechanisms. 
 
 1. Those directly targeting  $o_r=\frac{R_{o}}{R_{all}}$ ratio and adjusting it in real time. System here has one equilibrium, defined by this ratio. 
 2. Those **Not** directly targeting   $o_r=\frac{R_{o}}{R_{all}}$. System splits rewards dynamically between all operators in the operator set $O$. System equilibrium translates into stable $n_f$ - $NetworkFullness$ ratio in this class of mechanisms. This is the first order fast adjustment, and $o_r$ ratio can be adjusted on a longer timeframes(months / years), or not adjusted at all. 
@@ -141,7 +143,7 @@ There are two classses of self adjusting mechanisms.
 ### Mechanisms with variable $o_r$ 
 
 **General mechanism**
-Operator rewards  are defined by this or similar function. Its shape does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $o_r$ ratio. 
+Operator rewards are defined by this or similar function. Its shape does not necessarily needs to be a convex curve as defined below by $\displaystyle \frac{1}{x}$, but it must be monotonically decreasing, in order to push system towards an equilibrium state. Also all increases in operators profit $R_o$  are directly taken from those of stakers $R_s$ and are changing the  $o_r$ ratio. 
 ![| 400](https://i.imgur.com/bULb9BS.png)
 
 
@@ -150,7 +152,7 @@ f(x) = k*\frac{1}{x} *i_s*s_a
 $$
 
 
-$k$ is a constant targeting network free capacity, $x$ is a the current network capacity, $i_s$ is the base validator reward per share and $s_a$ is the amount of operator's active shares. $i_s$ is defined as the current validator reward $i_v$ divided by $v_s$, the number of shares a validator is made up of. 
+$f(x)$ is the function of operator rewards where $k$ is a constant targeting network free capacity, $x$ is a the current network capacity, $i_s$ is the base validator reward per share and $s_a$ is the amount of operator's active shares. $i_s$ is defined as the current validator reward $i_v$ divided by $v_s$, the number of shares a validator is made up of. 
 
 $$
 i_s = \frac{i_v}{v_s}
@@ -202,7 +204,7 @@ $$
 #### Observations 
 
 **$i_s$ needs to be set correctly** 
-We can see that the mechanism is trying to push the system towards some base operator reward $i_s$. Thus the effectivness of the mechanism hinges on correctly guessing what this $i_s$ should be. This could be very hard since the reward operators expect can change in time as new options of using their resources emerge and old ones vanish. Think of the launch of yet another staking protocol with juicy token subsidy that makes operators' mouth water, withdraw their capital and deploy it into this new shiny toy. 
+We can see that the mechanism is trying to push the system towards some base operator reward $i_s$. Thus the effectiveness of the mechanism hinges on correctly guessing what this $i_s$ should be. This could be very hard since the reward operators expect can change in time as new options of using their resources emerge and old ones vanish. Think of the launch of yet another staking protocol with juicy token subsidy that makes operators' mouth water, withdraw their capital and deploy it into this new shiny toy. 
 
 **System can hold harmful equilibrium (explored in depth in the next section)**
 Notice that operator rewards increase as there is less network capacity. If operator has already deployed majority of his capital within the system, it is more advantageous for him not to deploy more capital as this lowers his return on the capital already deployed. Under the network state where majority of deployable capital is held by operators already participating in the system the equilibrium is that network will be held at artificially low free capacity, while operators are profiting from the boosted rewards. The only way how to break away from this equilibrium is by new players entering the system who have no or low network participation, thus by pushing the $i_s$ down their losses are minimal or nonexistent. 
