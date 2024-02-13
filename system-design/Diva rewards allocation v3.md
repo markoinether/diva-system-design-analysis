@@ -1,33 +1,37 @@
 # Diva rewards allocation v3
 
-- [[#Definitions|Definitions]]
-	- [[#Definitions#Shares|Shares]]
-	- [[#Definitions#Rewards|Rewards]]
-		- [[#Rewards#Rewards distribution|Rewards distribution]]
-	- [[#Definitions#Mechanism needs to be optimising for|Mechanism needs to be optimising for]]
-	- [[#Definitions#Distribution Mechanism requirements|Distribution Mechanism requirements]]
-	- [[#Definitions#Focus|Focus]]
-- [[#Mechanisms|Mechanisms]]
-	- [[#Mechanisms#Mechanisms with variable $o_r$|Mechanisms with variable $o_r$]]
-		- [[#Mechanisms with variable $o_r$#Example|Example]]
-		- [[#Mechanisms with variable $o_r$#Observations|Observations]]
-		- [[#Mechanisms with variable $o_r$#Exploring harmful equilibria|Exploring harmful equilibria]]
-			- [[#Exploring harmful equilibria#Example|Example]]
-				- [[#Example#Mitigating negative effects|Mitigating negative effects]]
-	- [[#Mechanisms#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)|Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)]]
-		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#RpC (Rewards per Collateral) mechanism|RpC (Rewards per Collateral) mechanism]]
-		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Example|Example]]
-		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Observations|Observations]]
-		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Criticisms|Criticisms]]
-			- [[#Criticisms#Large inflow of new operator collateral results in diluting operator profits, while requiring little work|Large inflow of new operator collateral results in diluting operator profits, while requiring little work]]
-		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#Positive Effects|Positive Effects]]
-			- [[#Positive Effects#Decoupling of share allocation & rewards distribution|Decoupling of share allocation & rewards distribution]]
-			- [[#Positive Effects#Does not discriminate small stakers|Does not discriminate small stakers]]
-			- [[#Positive Effects#No preferential treatment for incumbents|No preferential treatment for incumbents]]
-			- [[#Positive Effects#Better prices network resources|Better prices network resources]]
-			- [[#Positive Effects#Simplicity|Simplicity]]
-			- [[#Positive Effects#python code (hide)|python code (hide)]]
-		- [[#Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)#not used|not used]]
+- [Definitions](#Definitions)
+	- [Shares](#Shares)
+	- [Rewards](#Rewards)
+		- [Rewards distribution](#Rewards%20distribution)
+	- [Mechanism needs to be optimising for](#Mechanism%20needs%20to%20be%20optimising%20for)
+	- [Distribution Mechanism requirements](#Distribution%20Mechanism%20requirements)
+	- [Focus](#Focus)
+- [Mechanisms](#Mechanisms)
+	- [Mechanisms with variable $o_r$](#Mechanisms%20with%20variable%20$o_r$)
+		- [Example](#Example)
+		- [Observations](#Observations)
+		- [Exploring harmful equilibria](#Exploring%20harmful%20equilibria)
+			- [Example](#Example)
+				- [Mitigating negative effects](#Mitigating%20negative%20effects)
+	- [Mechanisms with stable $o_r$ (targeting  $n_f=\frac{s_a}{s_p}$ ratio)](#Mechanisms%20with%20stable%20$o_r$%20(targeting%20%20$n_f=%5Cfrac%7Bs_a%7D%7Bs_p%7D$%20ratio))
+		- [RpC (Rewards per Collateral) mechanism](#RpC%20(Rewards%20per%20Collateral)%20mechanism)
+		- [Example](#Example)
+		- [Observations](#Observations)
+		- [Criticisms](#Criticisms)
+			- [Large inflow of new operator collateral results in diluting operator profits, while requiring little work](#Large%20inflow%20of%20new%20operator%20collateral%20results%20in%20diluting%20operator%20profits,%20while%20requiring%20little%20work)
+		- [Positive Effects](#Positive%20Effects)
+			- [Decoupling of share allocation & rewards distribution](#Decoupling%20of%20share%20allocation%20&%20rewards%20distribution)
+			- [Does not discriminate small stakers](#Does%20not%20discriminate%20small%20stakers)
+			- [No preferential treatment for incumbents](#No%20preferential%20treatment%20for%20incumbents)
+			- [Better prices network resources](#Better%20prices%20network%20resources)
+			- [Simplicity](#Simplicity)
+			- [python code (hide)](#python%20code%20(hide))
+		- [not used](#not%20used)
+
+
+## Overview
+In this analysis we analyze different mechanisms for distributing rewards among stakers and operators. It is continuation of **share distribution analysis**.  
 
 ## Definitions
 
@@ -44,7 +48,7 @@ Also we will treat these two roles separately for the sake of simplicity of the 
 
 ### Shares 
 
-shares - Validator key shares, representing shards of a validator key
+$shares$ - Validator key shares, representing shards of a validator key
 $s_a$ - active shares - shares already active within the network, assigned as a part of a specific validator
 $s_i$ - inactive shares - shares that could be potentially allocated based on available collateral   
 $s_p$  $=(s_a+s_i)$ - potential shares- all validator shares that the network can support (including active ones) if all collateral within the system were allocated, then $s_p=s_a$, thus can be thought of as network capacity. 
