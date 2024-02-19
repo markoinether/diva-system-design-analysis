@@ -1,28 +1,27 @@
 # Diva share distribution analysis v2
 
-- [[#Overview|Overview]]
-- [[#Why max randomness|Why max randomness]]
-- [[#Cost of corruption (CoC)|Cost of corruption (CoC)]]
-	- [[#Cost of corruption (CoC)#Analyzing CoC Cost of corruption|Analyzing CoC Cost of corruption]]
-		- [[#Analyzing CoC Cost of corruption#Perfect randomness & full validator set|Perfect randomness & full validator set]]
-			- [[#Perfect randomness & full validator set#Overview|Overview]]
-			- [[#Perfect randomness & full validator set#Results overview|Results overview]]
-			- [[#Perfect randomness & full validator set#Results implications|Results implications]]
-				- [[#Results implications#Assuming  CoC == 1|Assuming  CoC == 1]]
-				- [[#Results implications#Collateral multiplier under different levels of network share control|Collateral multiplier under different levels of network share control]]
-				- [[#Results implications#Reason about & Optimize for|Reason about & Optimize for]]
-				- [[#Results implications#Possible solution|Possible solution]]
-- [[#Collateral at Stake (CoS)|Collateral at Stake (CoS)]]
-- [[#Shares allocation|Shares allocation]]
-	- [[#Shares allocation#definitions|definitions]]
-	- [[#Shares allocation#Obeservations|Obeservations]]
-		- [[#Obeservations#Case 2 examples|Case 2 examples]]
-	- [[#Shares allocation#Attacks|Attacks]]
-		- [[#Attacks#share fishing|share fishing]]
-			- [[#share fishing#Solutions / Improvements|Solutions / Improvements]]
-		- [[#Attacks#share assignment|share assignment]]
-		- [[#Attacks#Aim for|Aim for]]
-
+- [Overview](#Overview)
+- [Why max randomness](#Why%20max%20randomness)
+- [Cost of corruption (CoC)](#Cost%20of%20corruption%20(CoC))
+	- [Analyzing CoC Cost of corruption](#Analyzing%20CoC%20Cost%20of%20corruption)
+		- [Perfect randomness & full validator set](#Perfect%20randomness%20&%20full%20validator%20set)
+			- [Overview](#Overview)
+			- [Results overview](#Results%20overview)
+			- [Results implications](#Results%20implications)
+				- [Assuming  CoC == 1](#Assuming%20%20CoC%20==%201)
+				- [Collateral multiplier under different levels of network share control](#Collateral%20multiplier%20under%20different%20levels%20of%20network%20share%20control)
+				- [Reason about & Optimize for](#Reason%20about%20&%20Optimize%20for)
+				- [Possible solution](#Possible%20solution)
+- [Collateral at Stake (CoS)](#Collateral%20at%20Stake%20(CoS))
+- [Shares allocation](#Shares%20allocation)
+	- [definitions](#definitions)
+	- [Obeservations](#Obeservations)
+		- [Case 2 examples](#Case%202%20examples)
+	- [Attacks](#Attacks)
+		- [share fishing](#share%20fishing)
+			- [Solutions / Improvements](#Solutions%20/%20Improvements)
+		- [share assignment](#share%20assignment)
+		- [Aim for](#Aim%20for)
 
 ## Overview 
 This goal of this analysis is to analyze the share distribution in the system. Why it is important to strive for max randomness, what are the important metrics to optimize for and what are the possible attack vectors and their mitigation.
