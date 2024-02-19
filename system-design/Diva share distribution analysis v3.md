@@ -1,6 +1,6 @@
 # Diva share distribution analysis v3
 
-	3- [Overview](#Overview)
+- [Overview](#Overview)
 	- [DVT 101](#DVT%20101)
 	- [Definitions](#Definitions)
 - [Motivation](#Motivation)
