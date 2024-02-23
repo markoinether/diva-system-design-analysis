@@ -1,6 +1,6 @@
-# README
+# Overview
 
-This repository contains documents that explore its system design & tokenomics. 
+This repository contains documents & models exploring the system design & tokenomics of Diva protocol. 
 
 
 ## Setup obsidian for this repo 
