@@ -198,3 +198,70 @@ CM - collateral multiplier, base case is that CM == 1, i.e. if 1 validator is sp
 
 
 - max voting power forces implied cost $c_{o+}$ 
+
+
+## 2024-02-19
+
+
+- get stakers in (TVL)
+
+
+
+- balancer pool 
+	- - incentive -> create a liquid pool for divETH
+	- mechanism
+		- 80 wdivETH / 20ETH
+	- - incentive -> create a liquid pool for DIVA
+		- 80 DIVA / 20wdivETH
+			- large liquidity 
+			- 
+			- criticisms 
+				- you are not attracting 
+		- pool gets incentive 
+	- prada concerns 
+		- added dependency 
+
+- ve token contract 
+	- mechanism -> locking token, can vote 
+	- can deposit divETH 
+	- can also deposit balance LP 
+
+
+- motivation 
+	- increase TVL divETH
+	- lock DIVA + give it value 
+
+
+- basic mechanism 
+	- give extra DIVA to divETH holders to attract liquidy into the system
+		- have target for TVL 
+	- also to a specific liquidity pool (balancer)
+		- have a target for liquidity 
+	- give extra DIVA to DIVA holders who lock their tokens into ve token contract 
+		- ?Give extra DIVA to DIVA LPs? 
+
+
+```solidity
+
+function deposit_col()
+
+```
+
+- triangle shape
+	- what are the reasons for 
+	- rocketpool
+		- discourage 90th percentile 
+	- lido
+		- assume stakers capital == operators cap. 
+- analyze K 
+
+
+
+Analyze DIVA col. multipler 
+- by how to lower DIVA collateral multiplier?  
+- diva_col_multiplier(totalSuppy(divETH))
+	- check correlation between token mCap of token vs TVL
+		- RPL 
+		- 
+
+

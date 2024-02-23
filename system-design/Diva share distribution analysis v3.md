@@ -1,26 +1,5 @@
 # Diva share distribution analysis v3
 
-- [Overview](#Overview)
-	- [DVT 101](#DVT%20101)
-	- [Definitions](#Definitions)
-- [Motivation](#Motivation)
-- [Goal - Maximal randomness in share distribution](#Goal%20-%20Maximal%20randomness%20in%20share%20distribution)
-- [Cost of corruption (CoC)](#Cost%20of%20corruption%20(CoC))
-- [Analyzing CoC Cost of corruption](#Analyzing%20CoC%20Cost%20of%20corruption)
-	- [Validator Cluster Control Probability analysis, $P(clusterControl)$](#Validator%20Cluster%20Control%20Probability%20analysis,%20$P(clusterControl)$)
-			- [Defining the simulation](#Defining%20the%20simulation)
-		- [Results overview](#Results%20overview)
-			- [Share control vs Validator cluster control](#Share%20control%20vs%20Validator%20cluster%20control)
-				- [Collateral multiplier](#Collateral%20multiplier)
-				- [Takeaway](#Takeaway)
-				- [Share visibility](#Share%20visibility)
-				- [Takeaway](#Takeaway)
-		- [Results implications](#Results%20implications)
-- [Attacks - Breaking randomness](#Attacks%20-%20Breaking%20randomness)
-	- [Targeting validator assignment rounds](#Targeting%20validator%20assignment%20rounds)
-		- [Share flooding / fishing attack](#Share%20flooding%20/%20fishing%20attack)
-			- [Lowering the cost of attack](#Lowering%20the%20cost%20of%20attack)
-- [Takeaways](#Takeaways)
 
 
 ## Overview 

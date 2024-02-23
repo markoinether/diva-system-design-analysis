@@ -92,6 +92,20 @@ example
 	- these rewards are determined by $n_f$ multiplier 
 - at time of share allocation, he receives a bonus, equal to his oldest $s_i*timeActive$ with $timeActive$ = 1 month (or other) period being the max. He receives rewards as if h $s_i$ was active for one month or less, depending of the time of $s_i$ deposit. 
 
+- up to 4000 keyshares 
+
+- prada strategies 
+	- one NO can 
+
+
+- $s_i$ 
+	- staking rew
+	- operator rewards
+		- once 
+
+
+- 
+
 
 - solution 
 	- have "bonus rewards", when $s_i$ turns to $s_a$ a bonus reward is paid, simulating $s_p$ payout. The bonus has a ceiling, some max time frame for which payouts are paid (1 month backwards payout max)
@@ -101,12 +115,16 @@ example
 					- **network state of $s_i$ (defining RpS + $o_r$ ) needs to be regularly updated at smart contract level**
 						- track collateral deposit time (done via smart contract, is tracked already any time collateral is deposited)
 							- needs to keep track of time of collateral deposit 
-						- time of share allocation must be rerecorded 
-									- ? is this is already done by the coordinator at the time he is depositing new validator? 
+						- time of share allocation must be recorded 
+								- ? is this is already done by the coordinator at the time he is depositing new validator? 
 							- rewards calc: 
 								- at the event of share allocation, extra bonus is added
 									- based on the $s_i * Time$,  $IF, \ time > maxPeriod$,  $s_i * maxPeriod$ 
 								- this reward bonus gets added to the operator balance at the time of share alloc.
+								- prerequisites
+									- track $o_r$ for each period 
+									- track $s_i$ for each period 
+									- 
 							- -> old calc + reward bonus when share allocated 
 								- Note: we need to discourage frequent collateral changes (removal) to prevent "share fishing"
 			- ? what is the chance of my shares getting an allocation within a period? 
