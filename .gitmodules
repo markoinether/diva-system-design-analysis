@@ -1,3 +1,6 @@
 [submodule "cluster-modelling"]
 	path = cluster-modelling
 	url = https://github.com/markoinether/cluster-modelling.git
+[submodule "operator-dist-modeling"]
+	path = operator-dist-modeling
+	url = https://github.com/markoinether/operator-dist-modeling.git
