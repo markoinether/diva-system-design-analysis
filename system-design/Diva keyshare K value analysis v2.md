@@ -27,6 +27,9 @@
 This report is trying to find answer to setting $k$ value at the right level. It is analyzing setting $k$ at different level and what effects it has on the network security, operator performance and competitiveness of the protocol.   
 
 
+### Definitions 
+
+ORM - operator rewards multiplier, what is the multiple of yield operator is getting on his capital when compared to solo staker. 
 ## Exploring Operator network topology 
 
 For the data displayed & graphs in this section see `operator-dist-modeling` repo or folder. 
@@ -49,7 +52,9 @@ If we want to set the $k$ value such that it discourages some amount of cumulati
 Let's look at the data and target 30%. 
 
 
-![](https://i.imgur.com/VvwZWoq.png)
+![rocketpool data](https://i.imgur.com/VvwZWoq.png)
+
+
 What is the max amount of operator collateral of the first n operators that make up 30% of the collateral in the network? 
 This would be at 92nd percentile of operators, where cumulative sum of collateral is 32% as seen in the graph above. The max collateral at this percentile is 168 eth. 
 
@@ -60,9 +65,9 @@ But what does it mean discourage? What relative drop in performance (defined by 
 
 Let's say that if NOs relative performance drops by one third (33%) it is discouraging enough for the NOs. In reality there is no distinct value, but it is reasonable to expect that larger the discouraging incentive the lower number of NOs will partake in this behavior. 
 
-### Calculating CM depreciation 
+### Calculating ORM(operator rewards multiplier) depreciation 
 
-Here we will analyze how much worse is the operators CM, thus performance when running multiple operators. setting $k$ enforces constant cost on the operator, thus we can see that in the limit $k -> inf$ the constant extra cost is not much of a deterrent. 
+Here we will analyze how much worse is the operators ORM, thus performance when running multiple operators. setting $k$ enforces constant cost on the operator, thus we can see that in the limit $k => inf$ the constant extra cost is not much of a deterrent. 
 For the data displayed above + code check `operator-dist-modeling` repo or folder. 
 
 Thus for whale operators the size of $k$ is more of a nuisance. The best thing we can do here, is to ask them to publicly pledge to running just one operator. For large public players this could be enough of a discouragement. 
