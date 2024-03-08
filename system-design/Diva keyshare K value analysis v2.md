@@ -59,7 +59,7 @@ What is the max amount of operator collateral of the first n operators that make
 This would be at 92nd percentile of operators, where cumulative sum of collateral is 32% as seen in the graph above. The max collateral at this percentile is 168 eth. 
 
 > Thus we need to discourage all NOs that hold **168 eth** or less from deploying multiple operators. 
-
+****
 But what does it mean discourage? What relative drop in performance (defined by capital multiplier CM) is "discouraging enough"?  
 ### Defining
 

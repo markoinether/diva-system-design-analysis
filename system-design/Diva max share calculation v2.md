@@ -254,7 +254,7 @@ def find_inverse(y, lower_bound=0, upper_bound=101, tolerance=1e-5, max_iteratio
 m = 0.1
 n = 0.1
 k = 100
-y_value = 2
+y_value = 1.55
 x_value = find_inverse(y_value)
 print(f"The x-value corresponding to y = {y_value} is approximately x = {x_value:.5f}")
 
