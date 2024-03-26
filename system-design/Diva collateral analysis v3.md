@@ -13,22 +13,28 @@
 		- [$\exists o_i$, Player (operator) with excess DIVA holdings exists](#$%5Cexists%20o_i$,%20Player%20(operator)%20with%20excess%20DIVA%20holdings%20exists)
 		- [$!\exists o_i$, Player (operator) with excess DIVA holdings does NOT exist](#$!%5Cexists%20o_i$,%20Player%20(operator)%20with%20excess%20DIVA%20holdings%20does%20NOT%20exist)
 - [What is the range for DIVA Mcap?](#What%20is%20the%20range%20for%20DIVA%20Mcap?)
-	- [Analyzing other LST solutions](#Analyzing%20other%20LST%20solutions)
-	- [How much collateral is locked by the competition, what impact does it have?](#How%20much%20collateral%20is%20locked%20by%20the%20competition,%20what%20impact%20does%20it%20have?)
+	- [Protocols analyzed](#Protocols%20analyzed)
+	- [Metrics](#Metrics)
+		- [TVL](#TVL)
+		- [Protocol token collateral](#Protocol%20token%20collateral)
+	- [Data](#Data)
+		- [Data sources](#Data%20sources)
 	- [Notes & datapoints](#Notes%20&%20datapoints)
-		- [Rocketpool](#Rocketpool)
 		- [Lido](#Lido)
+			- [Very stable FDV/TVL ratio](#Very%20stable%20FDV/TVL%20ratio)
+		- [Rocketpool](#Rocketpool)
+			- [Harmful feedback loop](#Harmful%20feedback%20loop)
+			- [Takeaway](#Takeaway)
 		- [Stader](#Stader)
 			- [Stats](#Stats)
 		- [Aave &Compound](#Aave%20&Compound)
-	- [What effect does locking the token as a collateral have on the system?](#What%20effect%20does%20locking%20the%20token%20as%20a%20collateral%20have%20on%20the%20system?)
+	- [FDV/TVL - What is the link between them, how stable is it?](#FDV/TVL%20-%20What%20is%20the%20link%20between%20them,%20how%20stable%20is%20it?)
 	- [How much collateral will be locked in the system?](#How%20much%20collateral%20will%20be%20locked%20in%20the%20system?)
-- [Other notes](#Other%20notes)
-	- [Things to avoid](#Things%20to%20avoid)
-		- [Diva is NOT a collateral replacement](#Diva%20is%20NOT%20a%20collateral%20replacement)
-		- [Short term vs long term plan](#Short%20term%20vs%20long%20term%20plan)
-			- [Short term](#Short%20term)
-			- [Long term](#Long%20term)
+	- [What effect does locking the token as a collateral have on the system?](#What%20effect%20does%20locking%20the%20token%20as%20a%20collateral%20have%20on%20the%20system?)
+		- [Hypotheses tested](#Hypotheses%20tested)
+		- [Analyzing Collateral & FDV ratio relationship across time](#Analyzing%20Collateral%20&%20FDV%20ratio%20relationship%20across%20time)
+		- [Analyzing Collateral & FDV ratio across projects](#Analyzing%20Collateral%20&%20FDV%20ratio%20across%20projects)
+		- [Takeaway](#Takeaway)
 
 
 ## Overview 
@@ -39,7 +45,7 @@ This analysis is trying to answer find good models & frameworks & analyze data i
 Getting operator topology that, num. + size of small stakers, num. + average size of big stakers. 
 `Operator-dist-mdeling_repo/rocket_small_vs_big_operators.py`
 
-Analysis regarding competition, calculations of DIVA collateral & most major caluclations
+Analysis regarding competition, calculations of DIVA collateral & most major calculations
 `diva_analysis.xlsx\DIVA collateral analysis`
 
 Other data captured externally, defillama, dune, etc. 
@@ -166,24 +172,43 @@ $$Ceiling(Col_{ratio}) = \infty$$
 
 ## What is the range for DIVA Mcap? 
 
-### Analyzing other LST solutions 
+The game plan here was to look at a competition & find links between metrics & project's valuation.
 
-Here we look at other LST protocols. 
-Our assumption is, that the success of the LST project is well captured by its TVL. This should be the case because it implies the revenue the protocol can generates & market share it has. 
-If we assume TVL directly influences the project's market value, it's reasonable to assume that it will translate to it's valuation. We will use FDV (fully diluted valuation) instead of market cap.
-
-We have analyzed these 3 projects. 
+### Protocols analyzed
+We have analyzed these 3 Protocols. 
 Lido, because it is the clear leader in the LST category, has been in staking since the beginning and dominates the current market. 
 Rocketpool, it is a market leader in collateral based staking. 
 Stader, younger clone of Rocketpool, also collateral based that has launched recently. 
 
+### Metrics 
+#### TVL
+Does an LST value (FDV) closely correlate with its TVL? 
+This should be the case because it implies the revenue the protocol can generates & market share it has. 
+
+If we assume TVL directly influences the project's market value, it's reasonable to assume that it will translate to it's valuation. We will use FDV (fully diluted valuation) instead of market cap.
+
+#### Protocol token collateral
+How does protocol token used as project collateral effect a project's valuation? 
+It would be reasonable to assume it does. Reasons for are two fold:  
+1. Less token liquidity on the open market, since some portion of its supply is locked as collateral
+2. Additional use-case for protocol token, giving it higher utility, thus improving FDV/TVL ratio
 
 
 
 
 
-### How much collateral is locked by the competition, what impact does it have? 
 
+### Data
+
+#### Data sources
+Analysis regarding competition, calculations of DIVA collateral & most major calculations can be found in
+`diva_analysis.xlsx\DIVA collateral analysis`
+
+Other data captured externally, defillama, dune, etc. 
+`system-design\diva%collateral%notes`
+
+
+This table well captures the important metrics & relationships between them
 
 | 3/4/2024         | FDV / TVL ratio | Range(last year) | Trend  | Collateral based | Years live                   | ETH TVL   | market share | protocol token locked as coll. |
 | ---------------- | --------------- | ---------------- | ------ | ---------------- | ---------------------------- | --------- | ------------ | ------------------------------ |
@@ -194,7 +219,21 @@ Stader, younger clone of Rocketpool, also collateral based that has launched rec
 | TOTAL eth staked | 29,100,796      |                  |        |                  |                              |           |              |                                |
 
 ### Notes & datapoints
+
+
+#### Lido
+
+
+![](https://i.imgur.com/3vU8bX2.png)
+https://defillama.com/protocol/lido?mcap=true&fdv=true
+
+##### Very stable FDV/TVL ratio
+What we were looking for with Lido is a stable link between FDV and TVL, thus somewhat stable FDV/TVL. 
+
+
 #### Rocketpool 
+
+Alll these datapoints were sampled to the end of February 2024. 
 
 ![](https://i.imgur.com/qsKz2Xa.png)
 
@@ -207,26 +246,16 @@ https://dune.com/web3academypro/rocketpool-tokenomics
 
 ![](https://i.imgur.com/fIAaKx8.png)
 
-2024-03-04
-
-RPL lock
-$324M / 92680ETH -  at $31.87 RPL, $3,495.90ETH 
 
 
+##### Harmful feedback loop
 Rocketpool is suspect to this harmful feedback loop, where the lower the RPL price goes, the more it discourages old stakers to expend their operation due to their negative effective rewards. Since operators are forced to hold RPL in some direct ETH value, if the price of RPL goes down they loose both RPL rewards, as well as capital loss. 
 
-Takeaway
+##### Takeaway
 We need to avoid in any communication creating direct link between DIVA & ETH collateral. DIVA collateral should be considered as a collateral boost,
 
 
 
-#### Lido
-
-
-![](https://i.imgur.com/3vU8bX2.png)
-https://defillama.com/protocol/lido?mcap=true&fdv=true
-
-Very stable ratio for the last year
 
 #### Stader 
 
@@ -268,58 +297,115 @@ https://defillama.com/protocol/aave?mcap=true&tvl=true&fdv=true
 ![](https://i.imgur.com/jGsIndw.png)
 https://defillama.com/protocol/compound-finance?mcap=true&tvl=true&fdv=true
 
-
-### What effect does locking the token as a collateral have on the system? 
-
-There does not seem any strong directly observable effect based on the data. 
+### FDV/TVL - What is the link between them, how stable is it?
 
 
-Conclusion
+![](https://i.imgur.com/3vU8bX2.png)
+[Lido - DefiLlama](https://defillama.com/protocol/lido?mcap=true&fdv=true)
 
-The best guestimation is that the Mcap more than anything reflects the expectation of the future value of the protocol. 
+`Overall Correlation between 'TVL' and 'market_cap': 0.67`
+source: [lst-correlations/lido-tvl-mcap at main · markoinether/lst-correlations · GitHub](https://github.com/markoinether/lst-correlations/tree/main/lido-tvl-mcap)
 
-The protocol value is well captured by TVL and can be treated as some multiple of it, based on the token utility within the project. With mature projects we can see this multiple relatively stable. This hypothesis is supported by multiple data sources (Lido, Aave, Compound), with Lido being the most relevant here. 
-Lido's ratio is has been by far the most stable from these three within the last year supporting the hypotheses. It is one of the most stable projects with regards to investors' expectations being the market leader with not much more room for growth and has not experienced any significant token unlocks within the last year. 
+#### Hypothesis
+The protocol value is well captured by TVL and can be treated as some multiple of it, based on the token utility within the project. With mature projects we can see this multiple relatively stable. 
 
-This however has no bearing on the value of the token at launch or shortly thereafter, since Mcap reflects mainly the market expectation of the future protocol success rather than a reality at hand. 
+Under the hypothesis that TVL well reflects protocol's success, we should find this to be strongly correlated with the FDV. However, if the project is in its infancy it is reasonable to assume that both the future TVL is uncertain and also the probability of getting to it. Since both strongly affect FDV the ratio should be more varied in the short term and less so in the long term.  
 
+
+This can be explained by the fact when investors are evaluating the project they are guesstimating the future steady state of the project and multiplying it by the probability of getting there. 
+
+This implies that it should also be the case, that this link of FDV and TVL, captured by its ratio would become more strongly correlated as the time passes. 
+
+The problem also is that we don't actually observe from the data that this correlation is getting stronger in time.
+To put it succinctly, FDV should reflect mainly the market expectation of the future protocol success rather than a reality at hand. 
+
+#### Data
+
+The calculations & correlation levels used below are calculated in this repository below:
+[lst-correlations/lido-tvl-mcap/lido\_TVL\_MCAP\_correlation\_clean.py at main · markoinether/lst-correlations · GitHub](https://github.com/markoinether/lst-correlations/blob/main/lido-tvl-mcap/lido_TVL_MCAP_correlation_clean.py)
+##### Last year correlation
+The correlation data from our analyzed staking protocols are inconclusive. Although we can see a very good correlation in Lido's case (0.67) and much worse correlation in Rocketpool's(0.26) the newest kid on the block Stader has comparable correlation(0.7) to that of Lido.  
+
+##### Correlation trend 
+Based on our hypthisis, we are looking for a trend, where correlation should correlate more strongly as the project matures. 
+
+In Lido's case its lifetime correlation(0.75) it's actually larger than in last year(0.67). This does not support our hypthesis, but could be plausibly explained by the depegging event it experienced associated with the overall market crash. 
+
+In Rocketpool's case the situation is even more tricky. It's token price has been falling off the cliff for the past year, actually making the correlation slightly negative(-0.34). The correlation being so small it being negative does not hold much weight, also its overall correlation although positive (0.26) is even smaller and also inconclusive.
+
+In Staders case we can clearly see this trend. Last year correlation is 0.7, whereas overall correlation for its lifetime(0.44). 
+
+#### Conclusion 
+Our hypothesis is supported only by Stader's data. Although we are ready to accept different levels of sensitivity between FDV/TVL, we are looking for the trend to be present across all projects. We have found it only in Stader's case thus this hypothesis is rejected and we cannot conclusively say there is some direct link between FDV and TVL.
 
 ### How much collateral will be locked in the system? 
 
-| Simplified table  | pre launch multiple | divETH TVL      | coll operated by small stakers  | ETH operated large stakers | ETH operated small stakers | num. large stakers | num. small stakers | ETH collateral large stakers | ETH collateral small stakers | ETH coll total | ETH col ratio  | ETH col ratio large NO | ETH col ratio small NO  | ratio of matched DIVA | Collateral ratio | Locked DIVA, (ETH value)  | TVLratio_{base} -> 0.1 | COLLratio 0.5 - ETH value | TVLratio_{base} - USD valueation | COLLratio 0.5 - USD valueation |
-|-------------------|---------------------|-----------------|---------------------------------|----------------------------|----------------------------|--------------------|--------------------|------------------------------|------------------------------|----------------|----------------|------------------------|-------------------------|-----------------------|------------------|---------------------------|------------------------|---------------------------|----------------------------------|--------------------------------|
-| Diva (Pre-launch) | 1                   |  125,629.00     | 25%                             | 94221.75                   | 31407.25                   | 972                | 15704              | 4967                         | 2243                         |  7,210.75      | 5.74%          | 4.0%                   | 1.8%                    | 0.8                   | 1.1              |  6,345.46                 |  12,562.90             |  18,844.35                |  43,918,642                      |  65,877,963                    |
-| Diva PLx2         | 2                   |  251,258.00     | 15%                             | 213569.3                   | 37688.7                    | 2204               | 18844              | 11259                        | 2692                         |  13,951.44     | 5.55%          | 4.5%                   | 1.1%                    | 0.9                   | 1.1              |  13,811.92                |  25,125.80             |  37,688.70                |  87,837,284                      |  131,755,926                   |
-| Diva PLx4         | 4                   |  502,516.00     | 10%                             | 452264.4                   | 50251.6                    | 4667               | 25126              | 23843                        | 3589                         |  27,432.81     | 5.46%          | 4.7%                   | 0.7%                    | 0.95                  | 1.1              |  28,667.28                |  50,251.60             |  75,377.40                |  175,674,568                     |  263,511,853                   |
-| Diva PLx8         | 8                   |  1,005,032.00   | 6%                              | 944730.08                  | 60301.92                   | 9749               | 30151              | 49806                        | 4307                         |  54,113.51     | 5.38%          | 5.0%                   | 0.4%                    | 0.95                  | 1.1              |  56,548.62                |  100,503.20            |  150,754.80               |  351,349,137                     |  527,023,705                   |
-| Diva PLx          | 16                  |  2,010,064.00   | 5%                              | 1909560.8                  | 100503.2                   | 19705              | 50252              | 100672                       | 7179                         |  107,850.97    | 5.37%          | 5.0%                   | 0.4%                    | 0.96                  | 1.1              |  113,890.62               |  201,006.40            |  301,509.60               |  702,698,274                     |  1,054,047,411                 |
-| Diva PLx          | 32                  |  4,020,128.00   | 4.75%                           | 3829171.92                 | 190956.08                  | 39513              | 95478              | 201874                       | 13640                        |  215,513.91    | 5.36%          | 5.0%                   | 0.3%                    | 0.97                  | 1.1              |  229,953.34               |  402,012.80            |  603,019.20               |  1,405,396,548                   |  2,108,094,821                 |
-| Diva PLx          | 64                  |  8,040,256.00   | 4.50%                           | 7678444.48                 | 361811.52                  | 79233              | 180906             | 404808                       | 25844                        |  430,651.76    | 5.36%          | 5.0%                   | 0.3%                    | 0.98                  | 1.1              |  464,242.60               |  804,025.60            |  1,206,038.40             |  2,810,793,095                   |  4,216,189,643                 |
-| Diva PLx          | 128                 |  16,080,512.00  | 4.00%                           | 15437291.52                | 643220.48                  | 159296             | 321610             | 813855                       | 45944                        |  859,799.31    | 5.35%          | 5.1%                   | 0.3%                    | 0.99                  | 1.1              |  936,321.45               |  1,608,051.20          |  2,412,076.80             |  5,621,586,190                   |  8,432,379,285                 |
+Here we have analyzed how much collateral will be locked within the system. We have derived the network topology of from that of Rocketpool. From its operator data we have found the ratio of small / big operators, where small are defined as $\leq 15$. This is useful definition for us, as larger operators, pay fully discounted price per share, since this is the collateral of Kth share. 
+
+The calculation of operator topology that, num. + size of small stakers, num. + average size of big stakers can be seen here:
+`Operator-dist-mdeling_repo/rocket_small_vs_big_operators.py`
+
+Here is a table approximating collateral in the system in various levels of TVL. 
+
+| Simplified table  | pre launch multiple | divETH TVL    | coll operated by small stakers | ETH operated large stakers | ETH operated small stakers | num. large stakers | num. small stakers | ETH collateral large stakers | ETH collateral small stakers | ETH coll total | ETH col ratio | ETH col ratio large NO | ETH col ratio small NO | ratio of matched DIVA | Collateral ratio | Locked DIVA, (ETH value) | TVLratio_{base} -> 0.1 | COLLratio 0.5 - ETH value | TVLratio_{base} - USD valueation | COLLratio 0.5 - USD valueation |
+| ----------------- | ------------------- | ------------- | ------------------------------ | -------------------------- | -------------------------- | ------------------ | ------------------ | ---------------------------- | ---------------------------- | -------------- | ------------- | ---------------------- | ---------------------- | --------------------- | ---------------- | ------------------------ | ---------------------- | ------------------------- | -------------------------------- | ------------------------------ |
+| Diva (Pre-launch) | 1                   | 125,629.00    | 25%                            | 94221.75                   | 31407.25                   | 972                | 15704              | 4967                         | 2243                         | 7,210.75       | 5.74%         | 4.0%                   | 1.8%                   | 0.8                   | 1.1              | 6,345.46                 | 12,562.90              | 18,844.35                 | 43,918,642                       | 65,877,963                     |
+| Diva PLx2         | 2                   | 251,258.00    | 15%                            | 213569.3                   | 37688.7                    | 2204               | 18844              | 11259                        | 2692                         | 13,951.44      | 5.55%         | 4.5%                   | 1.1%                   | 0.9                   | 1.1              | 13,811.92                | 25,125.80              | 37,688.70                 | 87,837,284                       | 131,755,926                    |
+| Diva PLx4         | 4                   | 502,516.00    | 10%                            | 452264.4                   | 50251.6                    | 4667               | 25126              | 23843                        | 3589                         | 27,432.81      | 5.46%         | 4.7%                   | 0.7%                   | 0.95                  | 1.1              | 28,667.28                | 50,251.60              | 75,377.40                 | 175,674,568                      | 263,511,853                    |
+| Diva PLx8         | 8                   | 1,005,032.00  | 6%                             | 944730.08                  | 60301.92                   | 9749               | 30151              | 49806                        | 4307                         | 54,113.51      | 5.38%         | 5.0%                   | 0.4%                   | 0.95                  | 1.1              | 56,548.62                | 100,503.20             | 150,754.80                | 351,349,137                      | 527,023,705                    |
+| Diva PLx          | 16                  | 2,010,064.00  | 5%                             | 1909560.8                  | 100503.2                   | 19705              | 50252              | 100672                       | 7179                         | 107,850.97     | 5.37%         | 5.0%                   | 0.4%                   | 0.96                  | 1.1              | 113,890.62               | 201,006.40             | 301,509.60                | 702,698,274                      | 1,054,047,411                  |
+| Diva PLx          | 32                  | 4,020,128.00  | 4.75%                          | 3829171.92                 | 190956.08                  | 39513              | 95478              | 201874                       | 13640                        | 215,513.91     | 5.36%         | 5.0%                   | 0.3%                   | 0.97                  | 1.1              | 229,953.34               | 402,012.80             | 603,019.20                | 1,405,396,548                    | 2,108,094,821                  |
+| Diva PLx          | 64                  | 8,040,256.00  | 4.50%                          | 7678444.48                 | 361811.52                  | 79233              | 180906             | 404808                       | 25844                        | 430,651.76     | 5.36%         | 5.0%                   | 0.3%                   | 0.98                  | 1.1              | 464,242.60               | 804,025.60             | 1,206,038.40              | 2,810,793,095                    | 4,216,189,643                  |
+| Diva PLx          | 128                 | 16,080,512.00 | 4.00%                          | 15437291.52                | 643220.48                  | 159296             | 321610             | 813855                       | 45944                        | 859,799.31     | 5.35%         | 5.1%                   | 0.3%                   | 0.99                  | 1.1              | 936,321.45               | 1,608,051.20           | 2,412,076.80              | 5,621,586,190                    | 8,432,379,285                  |
 source: `diva_analysis\DIVA collateral analysis`
 
 
 
-## Other notes
+### What effect does locking the token as a collateral have on the system? 
 
-### Things to avoid 
+#### Hypotheses tested 
+*Locking the protocol token as a collateral has a positive effects on its valuation (FDV).*
+The logic behind this hypothesis is that more token locked as a collateral means less liquid token on the open market, thus higher valuation. The zero hypothesis is that there is no effect. 
 
-#### Diva is NOT a collateral replacement 
-- this narrative gives direct price to diva. This will probably be much worse than the potential it otherwise would.  
-
-- Collateral should be thought of 
-
-
-
-#### Short term vs long term plan 
-
-##### Short term 
-
-Get holders lock their tokens, for future rewards. These can be boosted with DIVA, do not position collateral at this stage as 
-
-##### Long term 
-
-What will be the long term equilibrium? 
+We can compare both projects with collateral data across time and with each other at the same data point. 
+The comparison across time seems to be the more relevant, since as we established in the section above in young projects FDV will not closely correlate with its TVL, thus the ratio is not comparable across projects until they are in mature steady state. 
 
 
--> work out mechanism for long term eq. + add short term diva rewards. 
+#### Analyzing Collateral & FDV ratio relationship across time
+
+FDV/TVL
+![](https://i.imgur.com/uBUvcAu.png)
+[source](https://defillama.com/protocol/rocket-pool?mcap=false&tokenPrice=false&tokenLiquidity=false&fdv=true&usdInflows=false&denomination=USD&tvl=false)
+
+RPL staked
+![](https://i.imgur.com/mWSdkZq.png)
+[source](https://dune.com/web3academypro/rocketpool-tokenomics)
+
+The data displayed above show the trend in FDV and token collateral respectively. If locked collateral were to have positive effect on FDV, we would be expect there to be some positive correlation between them. 
+However, there does not seem to be any. The collateral data is a monotonically increasing approximating log function, without any discernable relation to the FDV somewhat sinusoid shape. 
+
+#### Analyzing Collateral & FDV ratio across projects
+
+The projects compared were Rocketpool & Stader, which have somewhat similar tokenomics & token locking mechanism.
+
+| 3/4/2024         | FDV / TVL ratio | Range(last year) | Trend  | Collateral based | Years live                   | ETH TVL   | market share | protocol token locked as coll. |
+| ---------------- | --------------- | ---------------- | ------ | ---------------- | ---------------------------- | --------- | ------------ | ------------------------------ |
+| Lido             | 0.1             | 0.13-0.09        | stable | FALSE            | ~3 (almost from start of BC) | 9,310,779 | 32.0%        | 0%                             |
+| Rocketpool       | 0.15            | 0.9 - 0.15       | down   | TRUE             | ~2                           | 854,272   | 2.9%         | 57%                            |
+| Stader           | 0.25            | 0.6-0.185        | down   | TRUE             | ~0.5(on Etherum)             | 133,655   | 0.5%         | 7%                             |
+|                  |                 |                  |        |                  |                              |           |              |                                |
+| TOTAL eth staked | 29,100,796      |                  |        |                  |                              |           |              |                                |
+
+We can see in the data above that FDV / TVL ratio of both projects had a huge variance in the last year. Also we do not see any strong correlation between the ratio of tokens locked in the system and the effect on the ratio. In Rocketpool's case 57% of all tokens are locked in the system and in Stader's only modest 7%. 
+Due to the large variance in the ratio is hard to say anything about relationship between collateral & ratio from the data. It can also be argued that we are not comparing apples to apples here as both projects are at different maturity stages. 
+This is congruent with our previous hypothesis that project valuation reflects more the future expectations of investors than reality at hand.
+To sum up, we have not found any data supporting the tested hypothesis from this comparison.   
+
+
+
+#### Takeaway
+
+We have not found any data to support our tested hypothesis and we have no data to suggest that the amount of protocol token locked as a collateral in the system has effect on the project valuation.  
+
+It could still be the case that having protocol token being used in the system as collateral has some effect on the project valuation, with the effect being more qualitative than quantitative, simply that this added utility for the token sets higher floor price for the project than it would have had without it without any direct link between the amount locked and the FDV / TVL ratio. 
+
