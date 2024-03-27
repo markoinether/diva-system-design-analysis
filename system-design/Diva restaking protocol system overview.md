@@ -7,15 +7,18 @@
 	- [Solving the collateral problem](#Solving%20the%20collateral%20problem)
 	- [Standardizing Staker<>Operator relationship](#Standardizing%20Staker%3C%3EOperator%20relationship)
 		- [Mechanisms for Staker<>Operator matching](#Mechanisms%20for%20Staker%3C%3EOperator%20matching)
+			- [Chart](#Chart)
 			- [Market matching](#Market%20matching)
 				- [Automatic matching](#Automatic%20matching)
 				- [Staker's choice](#Staker's%20choice)
 			- [Independent Restaking modules](#Independent%20Restaking%20modules)
+				- [step by step](#step%20by%20step)
 - [User flows](#User%20flows)
 	- [AVSes](#AVSes)
 	- [Operators](#Operators)
 	- [Stakers](#Stakers)
 		- [Actions](#Actions)
+	- [Restaking modues](#Restaking%20modues)
 - [Operational requirements](#Operational%20requirements)
 	- [System requirements](#System%20requirements)
 		- [Payment logic](#Payment%20logic)
@@ -32,7 +35,6 @@
 		- [Necessary](#Necessary)
 		- [Optional](#Optional)
 		- [What should be the decisions being voted on?](#What%20should%20be%20the%20decisions%20being%20voted%20on?)
-
 
 
 ## System Overview 
@@ -58,6 +60,9 @@ The market & matching of these two parties could be done outside the system, but
 Moreover, from traditional finance we see that the creation of exchanges for trading standardized financial products (futures / options markets) bring a large amount of liquidity & efficiency.
 
 #### Mechanisms for Staker<>Operator matching
+
+##### Chart
+![[diva restaking matching Drawing 2024-03-27 08.41.58.excalidraw| 1000]]
 ##### Market matching
 ###### Automatic matching
 Operator info 
@@ -80,6 +85,21 @@ Each module specifies what type of AVSes will its Operators run, what is the rew
 The creation / management of these modules could be fully left to the market participants or standardized, with a factory contract, with which would module managers interact, set the module parameters and create their own. 
 
 This can be done in phase 2, when it's clear how does a regular restaking module look like and how to set the parameter boundaries. 
+
+###### step by step
+
+1. Operator <> RSM (restaking module) 
+	1. Operator joins restaking module by fulfilling its requirements
+		1. requirements example
+			1. run tier 1 node
+			2. be solo operator
+		2. conditions
+			1. payments are split 50/50
+	2. RSM delegates ETH to operator 
+2. Operator <> AVS
+	1. Operator subscribes to AVS modules
+3. Rewards
+	1. All rewards received from AVS modules are being redistributed between Operators<>RSM based on RSM terms 
 
 
 ## User flows
@@ -156,6 +176,9 @@ This can be done in phase 2, when it's clear how does a regular restaking module
 							- how is it coordinated? 
 								- 4
 - Selecting restaking collective 
+
+### Restaking modues 
+**Role: match operators <> stakers**
 
 ## Operational requirements
 
