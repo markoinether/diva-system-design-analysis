@@ -267,3 +267,12 @@ Analyze DIVA col. multipler
 
 ## 2024-03-14
 
+raul 
+- speaking with different AVSes 
+	- approach 
+- eigenlayer pitch 
+	- security worth x amount of ETH
+
+avses needs 
+- security in terms of ETH value 
+- eigenlayer provides API 
