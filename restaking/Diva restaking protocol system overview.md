@@ -47,20 +47,21 @@
 
 ### Description
 The restaking module is based on native Diva staking solution. Thus every operator must run Diva node, plus optionally AVS modules he wishes. 
-He can also join **restaking collective**, a pool of operators subscribed running the same hardware tier, where each operator member is running all pool AVSes. It is expected that most restaking collectives will have an LRT(Liquid Restaking Token) allowing for easy & fluid coordination between Stakers providing capital & operators providing HW & computational resources.   
+When Operator does not have enough own collateral, he signals what AVS modules he is willing to run, what is his take rate(ratio determining how much reward will he pass to Restaking module). 
+Restaking modules are receiving funds from stakers and delegating it based on their Risk / Reward preference to various operators. 
 
 
 
 ### Actors 
 
-AVSes - Consume Operational services & collateral
-Operators - Provide Operational services
-Stakers - Provide collateral
+**AVSes** - Consume Operational services & collateral
+**Operators** - Provide Operational services
+**Stakers** - Provide collateral
 
 ## Our competitive advantage
 
 ### Solving the collateral problem 
-Our big advantage is that we have large amount of small & medium independent operators within the system who are not constrained by the requirement to have full validator balance (32ETH) at their disposal. Operating AVSes requires both devops skills and collateral. The natural market distribution is that devops skills and collateral are often sets with little overlap meaning Operator and Staker roles are usually not contained within the same actor. 
+Our big advantage is that we have large amount of small & medium independent operators within the system who are not constrained by the requirement to have full validator balance (32ETH) at their disposal. Operating AVSes requires both devops skills and collateral. The natural market distribution is that devops skills and collateral are often sets with little overlap meaning Operator and Staker roles are usually taken by different market participants. 
 ### Standardizing Staker<>Restaking module<>Operator relationship
 The market & matching of these parties could be done outside the system, but could be much more efficient when standardized & done within the protocol. There is a lot of transactional cost (in the economic sense) connected with participants being forced to reason about different heterogeneous contractual relationships they might enter into. 
 Moreover, from traditional finance we see that the creation of exchanges for trading standardized financial products (futures / options markets) bring a large amount of liquidity & efficiency.
@@ -69,8 +70,13 @@ Competition has the relationship between Staker<>Operator standardized, but it i
 
 ### Mechanisms for Staker<>Operator matching
 
-##### Chart
+##### Mechanisms charts
+
+
 ![[diva restaking matching Drawing 2024-03-27 08.41.58.excalidraw| 1000]]
+
+![[Operator choice mechanism.excalidraw |1300]]
+
 #### Market matching
 ##### Automatic matching
 Operator info 
@@ -100,7 +106,7 @@ This can be done in phase 2, when it's clear how does a regular restaking module
 This mechanism is named such, since operators are the ones making choices and RSMs + AVS are picking the best operators based on their preferences. That is because from the perspective of AVSes they only need to reason about operators and don't have any direct relationship with restaking modules. From the point of view of restaking modules, they also only need to transact with operators and not AVSes.
 
 There are two independent axis / markets on which selection takes place. 
-1. Stakers, RSMs allocate funds to Operators
+1. Stakers & RSMs allocate funds to Operators
 2. Operators apply to operate in AVSes given they fulfil the criteria.
 
 
@@ -110,33 +116,35 @@ There are two independent axis / markets on which selection takes place.
 1. setting (min) operator requirements - AVSes are setting requirements on Operators they are willing to take. 
 	a) example - AVS_1 is willing to take only institutional operators, with tier 3 machines, who have at least 1000ETH restaked
 2. setting (max) operator & ETH limits & payment conditions - AVSes are also setting the limits on how many operators they need to secure their system and how much are their willing to pay for their services and what are the payment conditions. 
-	a) example - AVS_1 is running an oracle service. For this they need to have at least 100 operators with 98%+ performance, with each one having at least 100ETH at stake and at most 1000ETH, with cumulative economic security to be 50 000ETH.  They are paying 0.001ETH per 1ETH collateral per year and this rate is monotonically decreasing at higher levels of provided collateral. This means for a given security profile their costs will be at most 50ETH/year. 
+	a) example - AVS_1 is running an oracle service. For this they need to have at least 100 operators with 98%+ performance, with each one having at least 100ETH at stake and at most 1000ETH, with cumulative economic security to be 50 000ETH.  They are paying 0.001ETH per 1ETH collateral per year and this rate is monotonically decreasing with higher levels of provided collateral. This means for a given security profile their costs will be at most 50ETH/year. 
 
 ###### Operators' actions
-Operators' job is to subscribe 
-to AVSes they wish to operate.
+Operators' job is to subscribe to AVSes they wish to operate.
 For each AVS they are setting these parameters: 
 1. max amount of collateral they can take for a given AVS, or AVS class
 	- example - for oracle AVS_1, operator is willing to take max 1000 ETH of collateral (since this is the operator limit dictated by the AVS).
 2. reward share for collateral provision 
-	- example - operator_1 sets his take rate(reward splitting logic) to 0.05 for running oracle class AVS, meaning any RSM who wants to allocate their collateral to this operator for running this AVS_1, will get 95% return from the AVS while the operator gets 5%.
+	- example - operator_1 sets his take rate(reward splitting logic) to 0.05 for running oracle class AVS, meaning any RSM who wants to allocate their collateral to this operator for running this AVS_1, will get 95% return on provided collateral from the AVS while the operator gets 5%. 
+	*NOTICE*: Operator can get allocated collateral from multiple RSMs for the same AVS job.
 
 
 
 ###### RSM's actions 
 RSM needs to monitor Operator offers and allocate their funds based their risk / reward preference. 
 1. They choose which operators their delegate thier funds to and how much. They are deciding based on Operator's profile, their performance and their take rate how much to allocate to them. 
-   NOTICE: RSMs can allocate their funds to multiple AVSes(if AVSes don't explicitly ban it), however, given funds could be delegated to single AVS only once. They can also allocate their funds to operators in advance, since the reward splitting logic is known to the RSMs (set by the operator beforehand for every AVS class).
+   *NOTICE*: RSMs can allocate their funds to multiple AVSes(if AVSes don't explicitly ban it), however, given funds could be delegated to single AVS only once. They can also allocate their funds to operators in advance, since the reward splitting logic is known to the RSMs (set by the operator beforehand for every AVS class).
 	- example - AVS_1 has just launched their oracle service and is looking for operators. RSM_1 sees this and is looking for best allocation opportunities across the operator set. Most importantly, it sees which Operators will be able to fulfill the AVS_1 requirements, how much new collateral will they be willing to take and what is their take rate for a given AVS class (oracle services). Based on this observations the RSM_1 will allocate its funds to the Operators with the lowest take rate who are willing to take capital. 
 
 ###### effects 
 
 - Restaking modules share only income streams & risks with Operator
-	- Operator are open to income stream multiple RSMs 
-		- upon allocation, the rewards are split between these RSMs 
+	- Operator are open to income stream from multiple RSMs 
+		- Operators do not care which RSMs delegate funds to them. 
+		- upon allocation, the rewards are split between RSMs and Operator performing given AVS job 
 			- based on operator take rate defined by each operator
 	- AVSes reason only about Operators, they do not care what is their source of funds
 		- one operator can have funds allocated by multiple RSM 
+	- RSMs reason only about Operator performance & safety 
 ##### AVS job lifecycle 
 
 Let's use the example above. 
@@ -147,20 +155,23 @@ Let's use the example above.
 	1. RSMs delegate funds to operators, this could be done before the job has been published (RSMs know operators' take rate for oracle class jobs), or when they see the job is published and they can successfully allocate funds.
 	2. If there is an oversubscription of Operators for a given job, depending on a reward distribution logic of a particular job, some of the operators may be dropped. This oversubscription is a signal for the AVS to lower the rewards for this job in the next epoch
 3. Job activation - AVS_1 job activates 
-	1. At this point the oracle service becomes active and starts paying out rewards. The rewards are streamed and divided first between all the operators running this job. Afterwards each operator's stream is than split between operator and RSM who provided the collateral for this job, based on operator's take rate. 
+	1. At this point the oracle service becomes active and starts paying out rewards. The rewards are streamed and divided first between all the operators running this job. Afterwards each operator's stream is than split between operator and RSMs which provided the collateral for this job, based on operator's take rate. 
 
 AVS Job constrains 
-- Rewards cannot be lowered in a given period
-	- Reward for a given job in a given period can be increased in the period between publishing and activation but cannot be lowered. This is to avoid unnecessary timing games and make operator's life easier, since once they subscribe to a job, they know the minimal amount they will receive
-- By how much can rewards be lowered in next period is capped
-	- If operators do no actions they automatically continue with the job operation in the next period, they are expected to be much more passive actor than AVSes. In practice this is to ensure that AVS job rewards can adjust to changing market conditions while not requiring operators to constantly monitor their job subscriptions. 
+- Rewards cannot be lowered in a given epoch
+	- Reward for a given job in a given epoch can be increased in the time window between publishing and activation but cannot be lowered. This is to avoid unnecessary timing games and make operator's life easier, since once they subscribe to a job, they know the minimal amount they will receive.
+- Amount by how much can rewards be lowered in next epoch is capped (e.g. 80% of previous epoch)
+	- If operators do no action they automatically continue with the job operation in the next period, given their min. reward from the job (set internally by the operator) is higher than the reward for the next epoch. 
+	- Operators are expected to be much more passive actor than AVSes. In practice this is to ensure that AVS job rewards can adjust to changing market conditions while not requiring operators to constantly monitor their job subscriptions. 
+- ? For any given epoch Operator set is constant (to make things simple)
+	- If operator / AVS owner want to discontinue running a given Job, they must signal to the network that he wants to discontinue his operation in the upcoming epoch.
 
 
 ##### Benefits 
 - No coupling between Operators<>RSMs
 	- Since operators do not choose between RSMs, they cannot be held hostage by them.
 - No coupling between AVS<>RSM (good risk separation)
-	- This is also extremely beneficial for AVSes from security perspective. They do not need to make any deals with RSMs directly and take into account what other AVS modules do the operators inside a given RSM run. AVSes see what other AVS modules do operators run and since they allocate directly to operators, they can choose their allocation criteria which could exclude other AVS modules that a given AVS module can consider risky. 
+	- This is also extremely beneficial for AVSes from security perspective. They do not need to make any deals with RSMs directly and take into account what other AVS modules do the operators inside a given RSM run. AVSes see what other AVS modules do operators run and since they allocate directly to operators, they can choose their allocation criteria which could exclude collateral used to exclude other AVS modules they may deem too risky. 
 		- e.g. New oracle service wants to launch their job, and they want to exclude all operators' collateral already subscribed to a given data availability service they deem risky. Operators will still be able to subscribe to both jobs, however, they need to allocate different collateral to both. This allows AVSes to reason about the risk they are willing to take if they are willing to pay the premium price. 
 - Explicit free market mechanism ensuring better capital efficiency
 	- Since roles in this system are decoupled and clearly delineated this leads to overall more competition and efficiency
