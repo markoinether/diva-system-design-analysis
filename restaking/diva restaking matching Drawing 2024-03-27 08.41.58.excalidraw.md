@@ -147,8 +147,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 374,
-			"versionNonce": 1158636861,
+			"version": 375,
+			"versionNonce": 476526077,
 			"isDeleted": false,
 			"id": "nDoM0d9k",
 			"fillStyle": "solid",
@@ -168,7 +168,7 @@ to join with their module ^uyx9rW4J
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711625362390,
+			"updated": 1712044783375,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -222,8 +222,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 404,
-			"versionNonce": 394439827,
+			"version": 406,
+			"versionNonce": 972286237,
 			"isDeleted": false,
 			"id": "XfGCIRtX",
 			"fillStyle": "solid",
@@ -232,30 +232,30 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -312.78114505187995,
+			"x": -307.24115176574713,
 			"y": -403.3835608688723,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 79.63992309570312,
+			"width": 68.5599365234375,
 			"height": 50,
 			"seed": 704759420,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711609446686,
+			"updated": 1712044782239,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
 			"fontFamily": 1,
-			"text": "Operato\nr_1",
+			"text": "Operat\nor_1",
 			"rawText": "Operator_1",
 			"textAlign": "center",
 			"verticalAlign": "middle",
 			"containerId": "Qtp5aESug0l_E5DYCGwW4",
 			"originalText": "Operator_1",
 			"lineHeight": 1.25,
-			"baseline": 42
+			"baseline": 43
 		},
 		{
 			"type": "ellipse",
@@ -297,8 +297,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 485,
-			"versionNonce": 1641214323,
+			"version": 487,
+			"versionNonce": 2088059453,
 			"isDeleted": false,
 			"id": "HVPqeAfK",
 			"fillStyle": "solid",
@@ -307,30 +307,30 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": 121.33921627624505,
+			"x": 126.87920956237787,
 			"y": -415.9149698019816,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 79.63992309570312,
+			"width": 68.5599365234375,
 			"height": 75,
 			"seed": 1533604988,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711609446687,
+			"updated": 1712044782240,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
 			"fontFamily": 1,
-			"text": "Operato\nr_3\n",
+			"text": "Operat\nor_3\n",
 			"rawText": "Operator_3\n",
 			"textAlign": "center",
 			"verticalAlign": "middle",
 			"containerId": "DabOR4IxO04WAWpmuYwM3",
 			"originalText": "Operator_3\n",
 			"lineHeight": 1.25,
-			"baseline": 67
+			"baseline": 68
 		},
 		{
 			"type": "ellipse",
@@ -372,8 +372,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 513,
-			"versionNonce": 1364910675,
+			"version": 515,
+			"versionNonce": 1920708445,
 			"isDeleted": false,
 			"id": "8l82tKv8",
 			"fillStyle": "solid",
@@ -382,30 +382,30 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -83.14393802062995,
+			"x": -77.60394473449713,
 			"y": -406.1647193161379,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 79.63992309570312,
+			"width": 68.5599365234375,
 			"height": 50,
 			"seed": 1877628612,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711609446688,
+			"updated": 1712044782240,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
 			"fontFamily": 1,
-			"text": "Operato\nr_2",
+			"text": "Operat\nor_2",
 			"rawText": "Operator_2",
 			"textAlign": "center",
 			"verticalAlign": "middle",
 			"containerId": "1FzuDBL2scKWAESplZXot",
 			"originalText": "Operator_2",
 			"lineHeight": 1.25,
-			"baseline": 42
+			"baseline": 43
 		},
 		{
 			"type": "rectangle",
@@ -443,8 +443,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 178,
-			"versionNonce": 1643272467,
+			"version": 179,
+			"versionNonce": 692909139,
 			"isDeleted": false,
 			"id": "wpglbYBJ",
 			"fillStyle": "solid",
@@ -464,7 +464,7 @@ to join with their module ^uyx9rW4J
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711625362390,
+			"updated": 1712044783375,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -518,8 +518,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 169,
-			"versionNonce": 2009046012,
+			"version": 171,
+			"versionNonce": 1757321437,
 			"isDeleted": false,
 			"id": "QPAWoEyn",
 			"fillStyle": "solid",
@@ -528,18 +528,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -309.39930928019425,
+			"x": -307.43084919718643,
 			"y": 641.6403643055688,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 57.559967041015625,
+			"width": 53.623046875,
 			"height": 25,
 			"seed": 723694532,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982796,
+			"updated": 1712044782240,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -551,7 +551,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "w2J_8AtE0E8qGJB7fi-Io",
 			"originalText": "AVS_1",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 20
 		},
 		{
 			"type": "ellipse",
@@ -593,8 +593,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 207,
-			"versionNonce": 1776467068,
+			"version": 209,
+			"versionNonce": 1870709341,
 			"isDeleted": false,
 			"id": "ceo82BGt",
 			"fillStyle": "solid",
@@ -603,18 +603,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": 120.62105357380966,
+			"x": 126.68951213093857,
 			"y": 629.1089553724595,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 65.75996398925781,
+			"width": 53.623046875,
 			"height": 50,
 			"seed": 856920772,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982796,
+			"updated": 1712044782241,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -626,7 +626,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "Ahq16RAoFD6WAshJthjqV",
 			"originalText": "AVS_3\n",
 			"lineHeight": 1.25,
-			"baseline": 42
+			"baseline": 45
 		},
 		{
 			"type": "ellipse",
@@ -668,8 +668,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 235,
-			"versionNonce": 1540214012,
+			"version": 237,
+			"versionNonce": 533308285,
 			"isDeleted": false,
 			"id": "hHfviisV",
 			"fillStyle": "solid",
@@ -678,18 +678,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -84.17209828165909,
+			"x": -77.79364216593643,
 			"y": 638.8592058583032,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 66.37995910644531,
+			"width": 53.623046875,
 			"height": 25,
 			"seed": 1838723524,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982796,
+			"updated": 1712044782241,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -701,7 +701,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "ZCivdYCSoEooxZ_P39OuU",
 			"originalText": "AVS_2",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 20
 		},
 		{
 			"type": "text",
@@ -821,7 +821,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "Yr2-7l_6cu-eBIB86bUZN",
 			"originalText": "AVS_1  offer (requirements)",
 			"lineHeight": 1.25,
-			"baseline": 50
+			"baseline": 49
 		},
 		{
 			"type": "diamond",
@@ -900,7 +900,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "QJQ0W2D_uuIcqVQO56iXy",
 			"originalText": "AVS_3 offer (requirements)",
 			"lineHeight": 1.25,
-			"baseline": 50
+			"baseline": 49
 		},
 		{
 			"type": "diamond",
@@ -975,12 +975,12 @@ to join with their module ^uyx9rW4J
 			"containerId": "SV6EuMVlk_OjV3Euf1yjp",
 			"originalText": "AVS_2  offer (requirements)",
 			"lineHeight": 1.25,
-			"baseline": 50
+			"baseline": 49
 		},
 		{
 			"type": "arrow",
-			"version": 373,
-			"versionNonce": 1175670195,
+			"version": 377,
+			"versionNonce": 587900989,
 			"isDeleted": false,
 			"id": "i1jaDbIoZDHZFL2iOaiEv",
 			"fillStyle": "solid",
@@ -1002,7 +1002,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446695,
+			"updated": 1712044782241,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1031,8 +1031,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 145,
-			"versionNonce": 165944019,
+			"version": 147,
+			"versionNonce": 1442605981,
 			"isDeleted": false,
 			"id": "jGclKZ6UMI1WzSS1qW-WU",
 			"fillStyle": "solid",
@@ -1054,7 +1054,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446700,
+			"updated": 1712044782242,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1087,8 +1087,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 171,
-			"versionNonce": 1265904307,
+			"version": 175,
+			"versionNonce": 1451267709,
 			"isDeleted": false,
 			"id": "-meViJu8v5sK1BqF2FhRQ",
 			"fillStyle": "solid",
@@ -1110,7 +1110,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446698,
+			"updated": 1712044782242,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1409,8 +1409,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1092,
-			"versionNonce": 1818757043,
+			"version": 1094,
+			"versionNonce": 2114383869,
 			"isDeleted": false,
 			"id": "diigvlrK-onUUKVlzCTNB",
 			"fillStyle": "solid",
@@ -1432,7 +1432,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446701,
+			"updated": 1712044782243,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1465,8 +1465,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1130,
-			"versionNonce": 149787635,
+			"version": 1132,
+			"versionNonce": 894516893,
 			"isDeleted": false,
 			"id": "Q2064YLYhOHdUXSW2sZgK",
 			"fillStyle": "solid",
@@ -1488,7 +1488,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446705,
+			"updated": 1712044782244,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1521,8 +1521,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1075,
-			"versionNonce": 881419635,
+			"version": 1077,
+			"versionNonce": 937447901,
 			"isDeleted": false,
 			"id": "0P-7jtHAliDN4NIsWAd_A",
 			"fillStyle": "solid",
@@ -1544,7 +1544,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446704,
+			"updated": 1712044782243,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1625,8 +1625,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 727,
-			"versionNonce": 1740240627,
+			"version": 731,
+			"versionNonce": 1790891197,
 			"isDeleted": false,
 			"id": "wHVHSfZJaMe_zKVtcQKvg",
 			"fillStyle": "solid",
@@ -1635,12 +1635,12 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -262.0265779441232,
-			"y": -178.14042166765262,
+			"x": -262.0265593240475,
+			"y": -178.1404427423692,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 9.604967671585086,
-			"height": 227.36302777056815,
+			"width": 9.604954215633086,
+			"height": 227.36304908031366,
 			"seed": 748393468,
 			"groupIds": [],
 			"frameId": null,
@@ -1648,7 +1648,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446702,
+			"updated": 1712044782243,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1670,15 +1670,15 @@ to join with their module ^uyx9rW4J
 					0
 				],
 				[
-					9.604967671585086,
-					227.36302777056815
+					9.604954215633086,
+					227.36304908031366
 				]
 			]
 		},
 		{
 			"type": "arrow",
-			"version": 719,
-			"versionNonce": 944313907,
+			"version": 723,
+			"versionNonce": 13928829,
 			"isDeleted": false,
 			"id": "upxHs4uc-2PL_IncoESBM",
 			"fillStyle": "solid",
@@ -1687,12 +1687,12 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -246.2002390132438,
-			"y": -183.38103888536716,
+			"x": -246.20023894760118,
+			"y": -183.3810389596633,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 385.274027037777,
-			"height": 254.9456112587141,
+			"width": 385.2740269774805,
+			"height": 254.94561132786498,
 			"seed": 1991352316,
 			"groupIds": [],
 			"frameId": null,
@@ -1700,7 +1700,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446703,
+			"updated": 1712044782243,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1722,15 +1722,15 @@ to join with their module ^uyx9rW4J
 					0
 				],
 				[
-					385.274027037777,
-					254.9456112587141
+					385.2740269774805,
+					254.94561132786498
 				]
 			]
 		},
 		{
 			"type": "arrow",
-			"version": 672,
-			"versionNonce": 1291416371,
+			"version": 676,
+			"versionNonce": 931003229,
 			"isDeleted": false,
 			"id": "xqUDK5YnfRLN8AOrqduAF",
 			"fillStyle": "solid",
@@ -1739,12 +1739,12 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -54.470068156697536,
-			"y": -182.59515520589179,
+			"x": -54.47007427851129,
+			"y": -182.59516213472992,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 165.01481971345373,
-			"height": 270.3760909038127,
+			"width": 165.01481448761353,
+			"height": 270.3760969703349,
 			"seed": 2077173188,
 			"groupIds": [],
 			"frameId": null,
@@ -1752,7 +1752,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446706,
+			"updated": 1712044782244,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1774,15 +1774,15 @@ to join with their module ^uyx9rW4J
 					0
 				],
 				[
-					-165.01481971345373,
-					270.3760909038127
+					-165.01481448761353,
+					270.3760969703349
 				]
 			]
 		},
 		{
 			"type": "arrow",
-			"version": 362,
-			"versionNonce": 1807892243,
+			"version": 363,
+			"versionNonce": 1058278973,
 			"isDeleted": false,
 			"id": "q9T6tDtJlRc6Fwve8Js72",
 			"fillStyle": "solid",
@@ -1804,7 +1804,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446704,
+			"updated": 1712044782244,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -1923,8 +1923,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 346,
-			"versionNonce": 60488189,
+			"version": 347,
+			"versionNonce": 359231069,
 			"isDeleted": false,
 			"id": "krryiljg",
 			"fillStyle": "solid",
@@ -1949,7 +1949,7 @@ to join with their module ^uyx9rW4J
 					"type": "arrow"
 				}
 			],
-			"updated": 1711625362392,
+			"updated": 1712044783376,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -2017,8 +2017,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 512,
-			"versionNonce": 1395093587,
+			"version": 513,
+			"versionNonce": 1659957747,
 			"isDeleted": false,
 			"id": "4E5WIdKM",
 			"fillStyle": "solid",
@@ -2043,7 +2043,7 @@ to join with their module ^uyx9rW4J
 					"type": "arrow"
 				}
 			],
-			"updated": 1711625362392,
+			"updated": 1712044783376,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -2154,8 +2154,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 588,
-			"versionNonce": 1770304093,
+			"version": 589,
+			"versionNonce": 910531261,
 			"isDeleted": false,
 			"id": "PxsofNVQ",
 			"fillStyle": "solid",
@@ -2175,7 +2175,7 @@ to join with their module ^uyx9rW4J
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711625362393,
+			"updated": 1712044783377,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -2229,8 +2229,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 619,
-			"versionNonce": 1418466131,
+			"version": 621,
+			"versionNonce": 1908767869,
 			"isDeleted": false,
 			"id": "UQjo9oWQ",
 			"fillStyle": "solid",
@@ -2239,30 +2239,30 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -290.9914975601319,
+			"x": -285.4515042739991,
 			"y": 1263.090013374877,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 79.63992309570312,
+			"width": 68.5599365234375,
 			"height": 50,
 			"seed": 1159561156,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711609446707,
+			"updated": 1712044782244,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
 			"fontFamily": 1,
-			"text": "Operato\nr_1",
+			"text": "Operat\nor_1",
 			"rawText": "Operator_1",
 			"textAlign": "center",
 			"verticalAlign": "middle",
 			"containerId": "SxXfwWdRDZ_cnyiIGE2_N",
 			"originalText": "Operator_1",
 			"lineHeight": 1.25,
-			"baseline": 42
+			"baseline": 43
 		},
 		{
 			"type": "ellipse",
@@ -2304,8 +2304,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 700,
-			"versionNonce": 364695603,
+			"version": 702,
+			"versionNonce": 610472349,
 			"isDeleted": false,
 			"id": "NXJCefz0",
 			"fillStyle": "solid",
@@ -2314,30 +2314,30 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": 143.1288637679931,
+			"x": 148.6688570541259,
 			"y": 1250.5586044417673,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 79.63992309570312,
+			"width": 68.5599365234375,
 			"height": 75,
 			"seed": 1305173700,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711609446707,
+			"updated": 1712044782244,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
 			"fontFamily": 1,
-			"text": "Operato\nr_3\n",
+			"text": "Operat\nor_3\n",
 			"rawText": "Operator_3\n",
 			"textAlign": "center",
 			"verticalAlign": "middle",
 			"containerId": "sMlc-7Rvk68OHIwjvhlCZ",
 			"originalText": "Operator_3\n",
 			"lineHeight": 1.25,
-			"baseline": 67
+			"baseline": 68
 		},
 		{
 			"type": "ellipse",
@@ -2379,8 +2379,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 728,
-			"versionNonce": 223885587,
+			"version": 730,
+			"versionNonce": 1117731517,
 			"isDeleted": false,
 			"id": "fLyMfw1A",
 			"fillStyle": "solid",
@@ -2389,30 +2389,30 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -61.354290528881904,
+			"x": -55.81429724274909,
 			"y": 1260.3088549276113,
 			"strokeColor": "#2f9e44",
 			"backgroundColor": "transparent",
-			"width": 79.63992309570312,
+			"width": 68.5599365234375,
 			"height": 50,
 			"seed": 1036877252,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711609446708,
+			"updated": 1712044782245,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
 			"fontFamily": 1,
-			"text": "Operato\nr_2",
+			"text": "Operat\nor_2",
 			"rawText": "Operator_2",
 			"textAlign": "center",
 			"verticalAlign": "middle",
 			"containerId": "Y_Y_PBCgTc2pQaqeTpWmj",
 			"originalText": "Operator_2",
 			"lineHeight": 1.25,
-			"baseline": 42
+			"baseline": 43
 		},
 		{
 			"type": "rectangle",
@@ -2458,8 +2458,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 94,
-			"versionNonce": 468195068,
+			"version": 96,
+			"versionNonce": 1754362941,
 			"isDeleted": false,
 			"id": "lyGlzF01",
 			"fillStyle": "solid",
@@ -2468,18 +2468,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -64.17737900571478,
+			"x": -60.63711716489445,
 			"y": 1949.5814595852448,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 103.35591430664063,
+			"width": 96.275390625,
 			"height": 45,
 			"seed": 782796796,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711535151318,
+			"updated": 1712044782245,
 			"link": null,
 			"locked": false,
 			"fontSize": 36,
@@ -2491,7 +2491,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "7-N7gzSK5fwKpSe8yARSF",
 			"originalText": "AVSes",
 			"lineHeight": 1.25,
-			"baseline": 31
+			"baseline": 36
 		},
 		{
 			"type": "ellipse",
@@ -2537,8 +2537,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 535,
-			"versionNonce": 971597820,
+			"version": 537,
+			"versionNonce": 1692069309,
 			"isDeleted": false,
 			"id": "GbcE0DTp",
 			"fillStyle": "solid",
@@ -2547,18 +2547,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -290.1138495407918,
+			"x": -288.145389457784,
 			"y": 2097.4893180924737,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 57.559967041015625,
+			"width": 53.623046875,
 			"height": 25,
 			"seed": 932084676,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982797,
+			"updated": 1712044782245,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -2570,7 +2570,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "3I_N5vqyf8ozWMjHda8h7",
 			"originalText": "AVS_1",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 20
 		},
 		{
 			"type": "ellipse",
@@ -2616,8 +2616,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 571,
-			"versionNonce": 1559431292,
+			"version": 573,
+			"versionNonce": 935246845,
 			"isDeleted": false,
 			"id": "Bd6R8k1F",
 			"fillStyle": "solid",
@@ -2626,18 +2626,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": 139.9065133132121,
+			"x": 145.974971870341,
 			"y": 2084.9579091593646,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 65.75996398925781,
+			"width": 53.623046875,
 			"height": 50,
 			"seed": 1563253444,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982797,
+			"updated": 1712044782246,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -2649,7 +2649,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "CCzLojQFW8DTZYH8tzoZH",
 			"originalText": "AVS_3\n",
 			"lineHeight": 1.25,
-			"baseline": 42
+			"baseline": 45
 		},
 		{
 			"type": "ellipse",
@@ -2695,8 +2695,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 601,
-			"versionNonce": 519346428,
+			"version": 603,
+			"versionNonce": 1765318109,
 			"isDeleted": false,
 			"id": "4TpWRfTd",
 			"fillStyle": "solid",
@@ -2705,18 +2705,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -64.88663854225666,
+			"x": -58.508182426534006,
 			"y": 2094.708159645208,
 			"strokeColor": "#1971c2",
 			"backgroundColor": "transparent",
-			"width": 66.37995910644531,
+			"width": 53.623046875,
 			"height": 25,
 			"seed": 568359364,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982797,
+			"updated": 1712044782246,
 			"link": null,
 			"locked": false,
 			"fontSize": 20,
@@ -2728,12 +2728,12 @@ to join with their module ^uyx9rW4J
 			"containerId": "BJEbvSBoZyJ0SdhEnjHZB",
 			"originalText": "AVS_2",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 20
 		},
 		{
 			"type": "arrow",
-			"version": 1796,
-			"versionNonce": 1593263571,
+			"version": 1800,
+			"versionNonce": 885993629,
 			"isDeleted": false,
 			"id": "_BaWNwqZHRrkcKkwYFSaW",
 			"fillStyle": "solid",
@@ -2755,7 +2755,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446731,
+			"updated": 1712044782248,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -2784,8 +2784,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1185,
-			"versionNonce": 1207270323,
+			"version": 1186,
+			"versionNonce": 669004893,
 			"isDeleted": false,
 			"id": "cEiQWgb5PKHSIJyWChamm",
 			"fillStyle": "solid",
@@ -2807,7 +2807,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446725,
+			"updated": 1712044782246,
 			"link": null,
 			"locked": false,
 			"startBinding": null,
@@ -2836,8 +2836,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1380,
-			"versionNonce": 1925218643,
+			"version": 1384,
+			"versionNonce": 237358365,
 			"isDeleted": false,
 			"id": "gdCQEfYf71oeuxLevOI2R",
 			"fillStyle": "solid",
@@ -2859,7 +2859,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446736,
+			"updated": 1712044782249,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3133,8 +3133,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1744,
-			"versionNonce": 2071368851,
+			"version": 1746,
+			"versionNonce": 931322429,
 			"isDeleted": false,
 			"id": "YGnLSvueCayW4WMBxJDIC",
 			"fillStyle": "solid",
@@ -3156,7 +3156,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446725,
+			"updated": 1712044782246,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3189,8 +3189,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1782,
-			"versionNonce": 1675331795,
+			"version": 1784,
+			"versionNonce": 210177341,
 			"isDeleted": false,
 			"id": "uvlVX5aqpaLb3zwPlkZSM",
 			"fillStyle": "solid",
@@ -3212,7 +3212,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446729,
+			"updated": 1712044782247,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3245,8 +3245,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1913,
-			"versionNonce": 926992979,
+			"version": 1915,
+			"versionNonce": 1533137949,
 			"isDeleted": false,
 			"id": "iM9lVCabaACpXcDXIbBuS",
 			"fillStyle": "solid",
@@ -3268,7 +3268,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446728,
+			"updated": 1712044782247,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3349,8 +3349,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1341,
-			"versionNonce": 593202067,
+			"version": 1345,
+			"versionNonce": 1562072797,
 			"isDeleted": false,
 			"id": "1Hld31rkN-r-nOrSGACz8",
 			"fillStyle": "solid",
@@ -3372,7 +3372,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446733,
+			"updated": 1712044782249,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3401,8 +3401,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1327,
-			"versionNonce": 1742732851,
+			"version": 1331,
+			"versionNonce": 633447997,
 			"isDeleted": false,
 			"id": "F2MFIV4kQM-KBBFD5pSDB",
 			"fillStyle": "solid",
@@ -3424,7 +3424,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446737,
+			"updated": 1712044782249,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3453,8 +3453,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1266,
-			"versionNonce": 1690698451,
+			"version": 1270,
+			"versionNonce": 827261853,
 			"isDeleted": false,
 			"id": "rvFJgEflogqB7V-fHX3ZT",
 			"fillStyle": "solid",
@@ -3476,7 +3476,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446734,
+			"updated": 1712044782249,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3505,8 +3505,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1155,
-			"versionNonce": 619424275,
+			"version": 1159,
+			"versionNonce": 1217298525,
 			"isDeleted": false,
 			"id": "NEGBYdHzzGhsaX0VG0cep",
 			"fillStyle": "solid",
@@ -3528,7 +3528,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446735,
+			"updated": 1712044782249,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3599,8 +3599,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1903,
-			"versionNonce": 110448723,
+			"version": 1905,
+			"versionNonce": 2085842813,
 			"isDeleted": false,
 			"id": "dmQ0Vpt1mRUM0zkFxug3m",
 			"fillStyle": "solid",
@@ -3622,7 +3622,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446721,
+			"updated": 1712044782245,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -3826,8 +3826,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "text",
-			"version": 241,
-			"versionNonce": 422215420,
+			"version": 243,
+			"versionNonce": 1070777309,
 			"isDeleted": false,
 			"id": "03BT90KN",
 			"fillStyle": "solid",
@@ -3836,18 +3836,18 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": -169.0240579945231,
+			"x": -159.52354527933792,
 			"y": 1651.1214541323125,
 			"strokeColor": "#e03131",
 			"backgroundColor": "transparent",
-			"width": 318.6358642578125,
-			"height": 45,
+			"width": 299.63483882744214,
+			"height": 44.99999999999999,
 			"seed": 1197210564,
 			"groupIds": [],
 			"frameId": null,
 			"roundness": null,
 			"boundElements": [],
-			"updated": 1711534982797,
+			"updated": 1712044782248,
 			"link": null,
 			"locked": false,
 			"fontSize": 36,
@@ -3859,7 +3859,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "Lv5TPTJFyomvvyAlJlCzD",
 			"originalText": "Restaking modules",
 			"lineHeight": 1.25,
-			"baseline": 31
+			"baseline": 37
 		},
 		{
 			"type": "ellipse",
@@ -3954,7 +3954,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "V5JuNcvNafYmkOCGWC4N-",
 			"originalText": "RM_1",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 18
 		},
 		{
 			"type": "ellipse",
@@ -4025,7 +4025,7 @@ to join with their module ^uyx9rW4J
 			"containerId": "uUfpN999wlEiv2n8pzuIi",
 			"originalText": "RM_2",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 18
 		},
 		{
 			"type": "ellipse",
@@ -4112,12 +4112,12 @@ to join with their module ^uyx9rW4J
 			"containerId": "C2n4I-Q7r_B03fI2JhnCf",
 			"originalText": "RM_3",
 			"lineHeight": 1.25,
-			"baseline": 17
+			"baseline": 18
 		},
 		{
 			"type": "arrow",
-			"version": 1627,
-			"versionNonce": 1689797715,
+			"version": 1631,
+			"versionNonce": 1034385949,
 			"isDeleted": false,
 			"id": "WdwdbaMmDYfz4hogKDdV0",
 			"fillStyle": "solid",
@@ -4139,7 +4139,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446732,
+			"updated": 1712044782248,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -4168,8 +4168,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1710,
-			"versionNonce": 2145922323,
+			"version": 1714,
+			"versionNonce": 1638362461,
 			"isDeleted": false,
 			"id": "HuKn1zacKL6azNUZfphDm",
 			"fillStyle": "solid",
@@ -4191,7 +4191,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446732,
+			"updated": 1712044782248,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -4220,8 +4220,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1395,
-			"versionNonce": 812310259,
+			"version": 1396,
+			"versionNonce": 2106073469,
 			"isDeleted": false,
 			"id": "7DnwvrCr5gmfdtc930mt8",
 			"fillStyle": "solid",
@@ -4230,7 +4230,7 @@ to join with their module ^uyx9rW4J
 			"roughness": 1,
 			"opacity": 100,
 			"angle": 0,
-			"x": 112.4684880170472,
+			"x": 112.46848801704719,
 			"y": 1795.2350386163803,
 			"strokeColor": "#e03131",
 			"backgroundColor": "transparent",
@@ -4243,7 +4243,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446736,
+			"updated": 1712044782249,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -4268,8 +4268,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 967,
-			"versionNonce": 1233538419,
+			"version": 971,
+			"versionNonce": 2071001853,
 			"isDeleted": false,
 			"id": "B3rehkCg2N2r8ljLi4AFy",
 			"fillStyle": "solid",
@@ -4291,7 +4291,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446738,
+			"updated": 1712044782250,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -4320,8 +4320,8 @@ to join with their module ^uyx9rW4J
 		},
 		{
 			"type": "arrow",
-			"version": 1851,
-			"versionNonce": 1056018067,
+			"version": 1852,
+			"versionNonce": 1751525149,
 			"isDeleted": false,
 			"id": "E7X7nwu38A51s0tAr4yty",
 			"fillStyle": "solid",
@@ -4343,7 +4343,7 @@ to join with their module ^uyx9rW4J
 				"type": 2
 			},
 			"boundElements": [],
-			"updated": 1711609446731,
+			"updated": 1712044782248,
 			"link": null,
 			"locked": false,
 			"startBinding": {
@@ -4419,10 +4419,10 @@ to join with their module ^uyx9rW4J
 		"currentItemTextAlign": "left",
 		"currentItemStartArrowhead": null,
 		"currentItemEndArrowhead": "arrow",
-		"scrollX": 897.3438129192141,
-		"scrollY": 1043.501089381447,
+		"scrollX": 2834.3279399033413,
+		"scrollY": 809.3741052544626,
 		"zoom": {
-			"value": 0.35000000000000003
+			"value": 0.45
 		},
 		"currentItemRoundness": "round",
 		"gridSize": null,

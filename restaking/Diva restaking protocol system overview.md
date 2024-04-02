@@ -127,7 +127,7 @@ For each AVS they are setting these parameters:
 RSM needs to monitor Operator offers and allocate their funds based their risk / reward preference. 
 1. They choose which operators their delegate thier funds to and how much. They are deciding based on Operator's profile, their performance and their take rate how much to allocate to them. 
    NOTICE: RSMs can allocate their funds to multiple AVSes(if AVSes don't explicitly ban it), however, given funds could be delegated to single AVS only once. They can also allocate their funds to operators in advance, since the reward splitting logic is known to the RSMs (set by the operator beforehand for every AVS class).
-	- example - AVS_1 has just launched their oracle service and is looking for operators. RSM_1 sees this and is looking for best  allocation opportunities across the operator set. Most importantly, it sees which Operators will be able to fulfill the AVS_1 requirements, how much new collateral will they be willing to take and what is their take rate for a given AVS class (oracle services). Based on this observations the RSM_1 will allocate its funds to the Operators with the lowest take rate who are willing to take capital. 
+	- example - AVS_1 has just launched their oracle service and is looking for operators. RSM_1 sees this and is looking for best allocation opportunities across the operator set. Most importantly, it sees which Operators will be able to fulfill the AVS_1 requirements, how much new collateral will they be willing to take and what is their take rate for a given AVS class (oracle services). Based on this observations the RSM_1 will allocate its funds to the Operators with the lowest take rate who are willing to take capital. 
 
 ###### effects 
 

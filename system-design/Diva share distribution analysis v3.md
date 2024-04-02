@@ -92,7 +92,6 @@ Down below we plot $attackerClusterRatio$(orange line) for various levels of $at
 
 
 #### Results overview
-
 ![each simulation runs on distributing 150000 ETH, sampling for 11/16 cluster control set](https://i.imgur.com/yDhmlzo.png)
 
 
