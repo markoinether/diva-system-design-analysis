@@ -7,7 +7,7 @@
 	- [Solving the collateral problem](#Solving%20the%20collateral%20problem)
 	- [Standardizing Staker<>Restaking module<>Operator relationship](#Standardizing%20Staker%3C%3ERestaking%20module%3C%3EOperator%20relationship)
 	- [Mechanisms for Staker<>Operator matching](#Mechanisms%20for%20Staker%3C%3EOperator%20matching)
-			- [Chart](#Chart)
+			- [Mechanisms charts](#Mechanisms%20charts)
 		- [Market matching](#Market%20matching)
 			- [Automatic matching](#Automatic%20matching)
 				- [Staker's choice](#Staker's%20choice)
@@ -42,6 +42,7 @@
 		- [Necessary](#Necessary)
 		- [Optional](#Optional)
 		- [What should be the decisions being voted on?](#What%20should%20be%20the%20decisions%20being%20voted%20on?)
+
 
 ## System Overview 
 
@@ -110,7 +111,7 @@ There are two independent axis / markets on which selection takes place.
 2. Operators apply to operate in AVSes given they fulfil the criteria.
 
 
-![[Operator choice mechanism.excalidraw |1300]]
+![[Operator choice mechanism.excalidraw |1900]]
 ##### Actors' actions
 ###### AVS's actions
 1. setting (min) operator requirements - AVSes are setting requirements on Operators they are willing to take. 

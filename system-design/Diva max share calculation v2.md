@@ -276,15 +276,3 @@ The alternative would be to have a general function, that always uses $k$. This 
 It is also feasible to have calculate a lookup table for distinct values (0.2, 0.4, 0.6, ... 15) that takes collateral and outputs num. of shares. This table will have $k$ entries, in the base case 100. The result would be, that  `getNumOfShares()` would be super cheap for operators to calculate, but we would first need to calculate and store this lookup table onchain, which is trivial, but could be costly. 
 
 
-
-
-## Prada's function 
-
-$$
-c = f(n) = n \cdot C_0 \cdot \left[\frac{1-n}{2 \cdot D \cdot K} + 1 \right]\  \forall \ n \leq K
-$$
-
-
-$$
-c = f(n) = \frac{C_0}{D}\cdot(n-K) + f(K) \ \forall \ n > K
-$$

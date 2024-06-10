@@ -41,6 +41,7 @@
 		- [Takeaway](#Takeaway)
 
 
+
 ## Overview 
 This analysis is trying to answer find good models & frameworks & analyze data in order to set & establish framework around setting appropriate collateral levels. 
 

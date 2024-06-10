@@ -1,4 +1,4 @@
-# Diva keyshare K value analysis v2
+# Diva setting variable K value analysis v2
 
 - [Overview](#Overview)
 - [Exploring Operator network topology](#Exploring%20Operator%20network%20topology)
@@ -53,7 +53,7 @@ Let's look at the data and target 30%.
 
 
 ![rocketpool data](https://i.imgur.com/VvwZWoq.png)
-
+source: https://github.com/markoinether/operator-dist-modeling/
 
 What is the max amount of operator collateral of the first n operators that make up 30% of the collateral in the network? 
 This would be at 92nd percentile of operators, where cumulative sum of collateral is 32% as seen in the graph above. The max collateral at this percentile is 168 eth. 
