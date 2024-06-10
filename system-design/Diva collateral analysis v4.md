@@ -1,9 +1,9 @@
 # Diva collateral analysis v4
 
 - [Overview](#Overview)
-- [Data sources](#Data%20sources)
 - [Goal](#Goal)
-- [What is the range for DIVA collateral ratio?](#What%20is%20the%20range%20for%20DIVA%20collateral%20ratio?)
+	- [Data](#Data)
+- [What is the possible range for DIVA collateral ratio?](#What%20is%20the%20possible%20range%20for%20DIVA%20collateral%20ratio?)
 	- [DIVA collateral ratio price floor](#DIVA%20collateral%20ratio%20price%20floor)
 	- [DIVA collateral ratio price ceiling](#DIVA%20collateral%20ratio%20price%20ceiling)
 		- [General welfare function for holding DIVA](#General%20welfare%20function%20for%20holding%20DIVA)
@@ -12,21 +12,11 @@
 	- [Two resulting equilibria](#Two%20resulting%20equilibria)
 		- [$\exists o_i$, Player (operator) with excess DIVA holdings exists](#$%5Cexists%20o_i$,%20Player%20(operator)%20with%20excess%20DIVA%20holdings%20exists)
 		- [$!\exists o_i$, Player (operator) with excess DIVA holdings does NOT exist](#$!%5Cexists%20o_i$,%20Player%20(operator)%20with%20excess%20DIVA%20holdings%20does%20NOT%20exist)
-- [What is the range for DIVA Mcap?](#What%20is%20the%20range%20for%20DIVA%20Mcap?)
+- [What is the effect of protocol token as collateral on FDV / mCAP?](#What%20is%20the%20effect%20of%20protocol%20token%20as%20collateral%20on%20FDV%20/%20mCAP?)
 	- [Protocols analyzed](#Protocols%20analyzed)
 	- [Metrics](#Metrics)
 		- [TVL](#TVL)
 		- [Protocol token collateral](#Protocol%20token%20collateral)
-	- [Data](#Data)
-		- [Data sources](#Data%20sources)
-	- [Notes & datapoints](#Notes%20&%20datapoints)
-		- [Lido](#Lido)
-			- [Very stable FDV/TVL ratio](#Very%20stable%20FDV/TVL%20ratio)
-		- [Rocketpool](#Rocketpool)
-			- [Harmful feedback loop](#Harmful%20feedback%20loop)
-			- [Takeaway](#Takeaway)
-		- [Stader](#Stader)
-			- [Stats](#Stats)
 	- [FDV/TVL - What is the link between them, how stable is it?](#FDV/TVL%20-%20What%20is%20the%20link%20between%20them,%20how%20stable%20is%20it?)
 		- [Hypothesis](#Hypothesis)
 		- [Data](#Data)
@@ -38,14 +28,43 @@
 		- [Hypotheses tested](#Hypotheses%20tested)
 		- [Analyzing Collateral & FDV ratio relationship across time](#Analyzing%20Collateral%20&%20FDV%20ratio%20relationship%20across%20time)
 		- [Analyzing Collateral & FDV ratio across projects](#Analyzing%20Collateral%20&%20FDV%20ratio%20across%20projects)
-		- [Takeaway](#Takeaway)
+	- [Takeaway](#Takeaway)
+	- [--------------------------------](#--------------------------------)
+	- [Appendix 1 - additional data & graphs & comparisons](#Appendix%201%20-%20additional%20data%20&%20graphs%20&%20comparisons)
+		- [Data sources](#Data%20sources)
+		- [Lido](#Lido)
+			- [FDV/TVL](#FDV/TVL)
+			- [Result - Very stable FDV/TVL ratio](#Result%20-%20Very%20stable%20FDV/TVL%20ratio)
+		- [Rocketpool](#Rocketpool)
+			- [FDV/TVL](#FDV/TVL)
+			- [Result](#Result)
+				- [Possible reasons](#Possible%20reasons)
+			- [Takeaway - using DIVA token as additional collateral is not recommended](#Takeaway%20-%20using%20DIVA%20token%20as%20additional%20collateral%20is%20not%20recommended)
+		- [Stader](#Stader)
+			- [Result](#Result)
 
 
 
 ## Overview 
-This analysis is trying to answer find good models & frameworks & analyze data in order to set & establish framework around setting appropriate collateral levels. 
+This analysis is exploring the use of DIVA protocol token as a collateral within the system, by trying to answer these two main questions: 
+1. What is the possible range for DIVA collateral ratio?
+2. What is the effect of protocol token as collateral on FDV / mCAP?
 
-## Data sources 
+It explores other models & frameworks & analyze data and tries to establish what relationship (if any) is between the protocol token used as collateral and its fully diluted valuation (FDV) and market cap (mCap). 
+
+
+## Goal
+Get DIVA collateral as a function of total supply of divETH `Col_{diva}((divETH.totalSupply()))` 
+
+Steps. 
+1. We need to establish range for DIVA/ETH price, we need to find realistic ranges for DIVA collateral ratio. 
+2. We need to know what is the range for DIVA FDV, that gives us range for DIVA/ETH price. 
+4. This gives us the final range interval for setting the DIVA collateral 
+
+
+### Data
+Investigating correlation between mCap and TVL of similar projects.
+`https://github.com/markoinether/lst-correlations/tree/main`
 
 Getting operator topology that, num. + size of small stakers, num. + average size of big stakers. 
 `Operator-dist-mdeling_repo/rocket_small_vs_big_operators.py`
@@ -53,20 +72,8 @@ Getting operator topology that, num. + size of small stakers, num. + average siz
 Analysis regarding competition, calculations of DIVA collateral & most major calculations
 `diva_analysis.xlsx\DIVA collateral analysis`
 
-Other data captured externally, defillama, dune, etc. 
-`system-design\diva%collateral%notes`
 
-## Goal
-Get DIVA collateral as a function of total supply of divETH `Col_{diva}((divETH.totalSupply()))` 
-
-Steps. 
-1. We need to establish range for DIVA/ETH price, we need to find realistic ranges for DIVA collateral ratio. 
-2. We need to know what is the range for DIVA Mcap, that gives us range for DIVA/ETH price. 
-4. This gives us the final range interval for setting the DIVA collateral 
-
-
-
-## What is the range for DIVA collateral ratio? 
+## What is the possible range for DIVA collateral ratio? 
 
 It is crucial to look at the collateral rate in terms of DIVA vs ETH collateral. This is because, operators could use, only ETH, or ETH+DIVA collateral. This create a relationship between them. In operator's eyes if DIVA collateral is too expensive (in ETH value compared to ETH collateral), there is no point for him to purchase it, since he can use ETH only. Moreover if DIVA becomes expensive he has an incentive to sell it for ETH and use only that as collateral. 
 
@@ -175,7 +182,7 @@ In this equilibrium the price is not dictated by $Col_{ratio}$ at all but only b
 $$Ceiling(Col_{ratio}) = \infty$$
 
 
-## What is the range for DIVA Mcap? 
+## What is the effect of protocol token as collateral on FDV / mCAP?
 
 The game plan here was to look at a competition & find links between metrics & project's valuation.
 
@@ -198,99 +205,6 @@ It would be reasonable to assume it does. Reasons for are two fold:
 1. Less token liquidity on the open market, since some portion of its supply is locked as collateral
 2. Additional use-case for protocol token, giving it higher utility, thus improving FDV/TVL ratio
 
-
-
-
-
-
-### Data
-
-#### Data sources
-Analysis regarding competition, calculations of DIVA collateral & most major calculations can be found in
-`diva_analysis.xlsx\DIVA collateral analysis`
-
-Other data captured externally, defillama, dune, etc. 
-`system-design\diva%collateral%notes`
-
-
-This table well captures the important metrics & relationships between them
-
-| 3/4/2024         | FDV / TVL ratio | Range(last year) | Trend  | Collateral based | Years live                   | ETH TVL   | market share | protocol token locked as coll. |
-| ---------------- | --------------- | ---------------- | ------ | ---------------- | ---------------------------- | --------- | ------------ | ------------------------------ |
-| Lido             | 0.1             | 0.13-0.09        | stable | FALSE            | ~3 (almost from start of BC) | 9,310,779 | 32.0%        | 0%                             |
-| Rocketpool       | 0.15            | 0.9 - 0.15       | down   | TRUE             | ~2                           | 854,272   | 2.9%         | 57%                            |
-| Stader           | 0.25            | 0.6-0.185        | down   | TRUE             | ~0.5(on Etherum)             | 133,655   | 0.5%         | 7%                             |
-|                  |                 |                  |        |                  |                              |           |              |                                |
-| TOTAL eth staked | 29,100,796      |                  |        |                  |                              |           |              |                                |
-
-### Notes & datapoints
-
-
-#### Lido
-
-
-![](https://i.imgur.com/3vU8bX2.png)
-https://defillama.com/protocol/lido?mcap=true&fdv=true
-
-##### Very stable FDV/TVL ratio
-What we were looking for with Lido is a stable link between FDV and TVL, thus somewhat stable FDV/TVL. 
-
-
-#### Rocketpool 
-
-Alll these datapoints were sampled to the end of February 2024. 
-
-![](https://i.imgur.com/qsKz2Xa.png)
-
-https://defillama.com/protocol/rocket-pool?mcap=true&tokenLiquidity=false&fdv=true&denomination=ETH&usdInflows=false&tokenPrice=false
-
-![](https://i.imgur.com/mWSdkZq.png)
-https://dune.com/web3academypro/rocketpool-tokenomics
-
-
-
-![](https://i.imgur.com/fIAaKx8.png)
-
-
-
-##### Harmful feedback loop
-Rocketpool is suspect to this harmful feedback loop, where the lower the RPL price goes, the more it discourages old stakers to expend their operation due to their negative effective rewards. Since operators are forced to hold RPL in some direct ETH value, if the price of RPL goes down they loose both RPL rewards, as well as capital loss. 
-
-##### Takeaway
-We need to avoid in any communication creating direct link between DIVA & ETH collateral. DIVA collateral should be considered as a collateral boost,
-
-
-
-
-#### Stader 
-
-![](https://i.imgur.com/GhTAJ0V.png)
-https://defillama.com/protocol/stader?mcap=true&fdv=true&denomination=ETH
-##### Stats 
-2024-03-06
-circ. supply  37,652,645
-price 1.10USD
-ETH 3,817.78 
-TVL 133798 ETH
-
-fully-dil-Mcap/ETH-TVL ratio 165,509,314/(655*10^6) = 0.2526
-
-Large difference between these two 
-
-| Market Cap | $41,545,757 |
-| ---- | ---- |
-| Fully Diluted Valuation | $165,509,314 |
-
-2,710,581 SD bonded -> 2,710,581/37,652,645 -> 0.0719
-https://dune.com/stader_labs/node-operator-dashboard
-
-ETH TVL 
-https://dune.com/stader_labs/ethx-general-metrics
-
-
-2024-03-07
-TOTAL eth staked 29,100,796
-stader eth staked 133,655
 
 
 
@@ -323,7 +237,7 @@ The calculations & correlation levels used below are calculated in this reposito
 ##### Last year correlation
 The correlation data from our analyzed staking protocols are inconclusive. Although we can see a very good correlation in Lido's case (0.67) and much worse correlation in Rocketpool's(0.26) the newest kid on the block Stader has comparable correlation(0.7) to that of Lido.  
 
-##### Correlation trend 
+##### Correlation trends 
 Based on our hypthisis, we are looking for a trend, where correlation should correlate more strongly as the project matures. 
 
 In Lido's case its lifetime correlation(0.75) it's actually larger than in last year(0.67). This does not support our hypthesis, but could be plausibly explained by the depegging event it experienced associated with the overall market crash. 
@@ -400,9 +314,99 @@ To sum up, we have not found any data supporting the tested hypothesis from this
 
 
 
-#### Takeaway
+### Takeaway
 
-We have not found any data to support our tested hypothesis and we have no data to suggest that the amount of protocol token locked as a collateral in the system has effect on the project valuation.  
+We have not found any data to support our tested hypothesis and we have no data to suggest that the amount of protocol token locked as a collateral in the system has positive effect on the project valuation.  
 
 It could still be the case that having protocol token being used in the system as collateral has some effect on the project valuation, with the effect being more qualitative than quantitative, simply that this added utility for the token sets higher floor price for the project than it would have had without it without any direct link between the amount locked and the FDV / TVL ratio. 
 
+
+-------------------------------- 
+
+
+
+
+
+
+
+
+
+
+
+### -------------------------------- 
+
+
+### Appendix 1 - additional data & graphs & comparisons
+
+#### Data sources
+Analysis regarding competition, calculations of DIVA collateral & most major calculations can be found in
+`diva_analysis.xlsx\DIVA collateral analysis`
+
+Other data captured externally, defillama, dune, etc. 
+`system-design\diva%collateral%notes`
+
+
+This table well captures the important metrics & relationships between them
+
+| 3/4/2024         | FDV / TVL ratio | Range(last year) | Trend  | Collateral based | Years live                   | ETH TVL   | market share | protocol token locked as coll. |
+| ---------------- | --------------- | ---------------- | ------ | ---------------- | ---------------------------- | --------- | ------------ | ------------------------------ |
+| Lido             | 0.1             | 0.13-0.09        | stable | FALSE            | ~3 (almost from start of BC) | 9,310,779 | 32.0%        | 0%                             |
+| Rocketpool       | 0.15            | 0.9 - 0.15       | down   | TRUE             | ~2                           | 854,272   | 2.9%         | 57%                            |
+| Stader           | 0.25            | 0.6-0.185        | down   | TRUE             | ~0.5(on Etherum)             | 133,655   | 0.5%         | 7%                             |
+|                  |                 |                  |        |                  |                              |           |              |                                |
+| TOTAL eth staked | 29,100,796      |                  |        |                  |                              |           |              |                                |
+
+
+Alll these datapoints were sampled to the end of February 2024. 
+
+#### Lido
+
+##### FDV/TVL
+![](https://i.imgur.com/3vU8bX2.png)
+https://defillama.com/protocol/lido?mcap=true&fdv=true
+
+##### Result - Very stable FDV/TVL ratio
+What we were looking for with Lido is a stable link between FDV and TVL, thus somewhat stable FDV/TVL. 
+
+
+#### Rocketpool 
+
+##### FDV/TVL
+![](https://i.imgur.com/qsKz2Xa.png)
+
+https://defillama.com/protocol/rocket-pool?mcap=true&tokenLiquidity=false&fdv=true&denomination=ETH&usdInflows=false&tokenPrice=false
+
+![](https://i.imgur.com/mWSdkZq.png)
+https://dune.com/web3academypro/rocketpool-tokenomics
+
+
+
+![](https://i.imgur.com/fIAaKx8.png)
+
+
+##### Result
+The FDV seems to be divorced from TVL. This is in direct opposition the the assumption that FVD is linked to TVL
+
+###### Possible reasons
+
+**Harmful feedback loop**
+
+Rocketpool's mechanism of using RPL as a part of collateral brings large amount of variance & uncertainty to the operators' bottom line. This is because when they run at their most capital efficient (8ETH pools) they are required to hold a large part of their collateral in RPL (worth 2.4ETH) **30%!** 
+
+While everyone is happy while RPL goes up, things go sour quickly when it goes down. The problem is further exasperated by keeping the required RPL balance relative, meaning if RPL price goes down, operators become undercollateralized. 
+ 
+Rocketpool is suspect to this harmful feedback loop, where the lower the RPL price goes, the more it discourages old stakers to expend their operation due to their negative effective rewards. Since operators are forced to hold RPL in some direct ETH value, if the price of RPL goes down they loose both RPL rewards, as well as their ETH denominated capital.
+
+##### Takeaway - using DIVA token as additional collateral is not recommended
+Using using DIVA token as additional collateral is not recommended. This is because we need to avoid in any communication creating direct link between DIVA & ETH collateral. DIVA collateral should be considered as a collateral boost,
+
+
+
+
+#### Stader 
+
+![](https://i.imgur.com/GhTAJ0V.png)
+https://defillama.com/protocol/stader?mcap=true&fdv=true&denomination=ETH
+
+##### Result
+FDV and TVL seem to be correlated, the magnitude of this is not clear from this graph, for more detailed correlation analysis see section [[#Correlation trend]]
