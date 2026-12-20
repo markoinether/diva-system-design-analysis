@@ -1,8 +1,25 @@
-# Overview
+# Diva Protocol research
 
-This repository contains documents & models exploring the system design & tokenomics of Diva protocol. 
+**Marko Zelman · Mechanism design and tokenomics for Diva Foundation · 2024**
 
+Two operators post the same collateral. One gets three times as many validator assignments as the other. Should that operator earn three times as much?
 
-## Setup obsidian for this repo 
+Diva needed operators ready to take on new Ethereum stake. Paying only for active work gives operators a reason to compete for assignments. Paying for spare capacity gives them a reason to provide it, but also lets a new operator claim a share of rewards before doing much work.
 
-[The Easiest Way to Setup Obsidian Git (4 Minutes) - YouTube](https://www.youtube.com/watch?v=5YZz38U20ws&t=8s)
+[**Start with the worked example**](READING-GUIDE.md#operator-rewards) or [read the original rewards analysis](system-design/Diva%20rewards%20allocation%20v3.md).
+
+## Research questions
+
+| Question | Original work |
+| --- | --- |
+| When does it pay to chase validator assignments? | [Operator rewards and incentives](system-design/Diva%20rewards%20allocation%20v3.md) |
+| How much DIVA might operators lock up, and what would that tell us about the token's value? | [Collateral analysis](system-design/Diva%20collateral%20analysis%20v5.md) · [Model workbook](diva_analysis_v5.xlsx) |
+| Who chooses the operators, the services they run and the capital that backs them? | [Restaking design proposal](restaking/Diva%20restaking%20protocol%20system%20overview.md) |
+
+The [reading guide](READING-GUIDE.md) connects each question to the assumptions, calculations and open issues in the original documents.
+
+## Research history
+
+The [June 10, 2024 snapshot](https://github.com/markoinether/diva-system-design-analysis/tree/7a52611ae18f8307e6aed32c36fdb597ef68b908) preserves 59 commits beginning January 26, 2024. The drafts, spreadsheets and design proposals reflect the work at that time. They do not establish which proposals Diva implemented.
+
+This introduction and the reading guide were added in December 2026. The [revision timeline](READING-GUIDE.md#revision-timeline) links to the original changes, including the February revisions to the rewards model.
