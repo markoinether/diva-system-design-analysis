@@ -13,10 +13,12 @@ Diva needed operators ready to take on new Ethereum stake. Paying only for activ
 | Question | Original work |
 | --- | --- |
 | When does it pay to chase validator assignments? | [Operator rewards and incentives](system-design/Diva%20rewards%20allocation%20v3.md) |
-| How much DIVA might operators lock up, and what would that tell us about the token's value? | [Collateral analysis](system-design/Diva%20collateral%20analysis%20v5.md) · [Model workbook](diva_analysis_v5.xlsx) |
+| What would the DIVA locked as collateral be worth in ether? | [Collateral analysis](system-design/Diva%20collateral%20analysis%20v5.md) · [Model workbook](diva_analysis_v5.xlsx) |
 | Who chooses the operators, the services they run and the capital that backs them? | [Restaking design proposal](restaking/Diva%20restaking%20protocol%20system%20overview.md) |
 
-The [reading guide](READING-GUIDE.md) connects each question to the assumptions, calculations and open issues in the original documents.
+The rewards study proposes paying operators for the capacity their collateral supports. That removes the incentive to chase assignments, but each new unit of eligible capacity dilutes a fixed reward pool. The collateral study found too little evidence to conclude that locking more tokens raises a project's valuation.
+
+The [reading guide](READING-GUIDE.md) walks through the calculations and the assumptions behind these conclusions.
 
 ## Research history
 

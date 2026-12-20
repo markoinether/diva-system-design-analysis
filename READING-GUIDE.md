@@ -27,10 +27,12 @@ The key assumption is how much operators spend just to stand ready. If active wo
 
 ## Token collateral
 
-The [collateral study](system-design/Diva%20collateral%20analysis%20v5.md) asks two questions that need different evidence.
+The [collateral study](system-design/Diva%20collateral%20analysis%20v5.md) lists three questions. Two of them are empirical and need different evidence.
 
-1. **How many tokens might operators lock up?** The model uses Rocket Pool data to estimate the mix of small and large operators. It then varies the amount of stake and the operator mix across scenarios. Open the **DIVA collateral analysis** sheet in the [version 5 workbook](diva_analysis_v5.xlsx) alongside the [scenario table](system-design/Diva%20collateral%20analysis%20v5.md#how-much-diva-collateral-can-we-expect-to-be-locked-in-the-system).
+1. **What would the locked DIVA be worth in ether?** The model uses Rocket Pool data to estimate the mix of small and large operators. It then varies the amount of stake and the operator mix across scenarios. In the [version 5 workbook](diva_analysis_v5.xlsx), cells `Q3:Q10` on the **DIVA collateral analysis** sheet report the estimated value in ether. The first scenario multiplies total ether collateral by the fraction matched with DIVA and the collateral ratio (`K3 × O3 × P3`). Compare the results with the [scenario table](system-design/Diva%20collateral%20analysis%20v5.md#how-much-diva-collateral-can-we-expect-to-be-locked-in-the-system).
 2. **Would locking up more tokens raise the project's valuation?** The study compares Lido, Rocket Pool and Stader over time, then looks more closely at the two protocols using token collateral. The [comparison](system-design/Diva%20collateral%20analysis%20v5.md#analyzing-collateral--fdv-across-projects) found too much variation and too few comparable cases to support a valuation premium. An estimate of token demand alone cannot answer the valuation question.
+
+The remaining question is the [range of the DIVA to ether collateral ratio](system-design/Diva%20collateral%20analysis%20v5.md#what-is-the-possible-range-for-divaeth-collateral-ratio). The study reasons about it from operator and investor incentives. With an illustrative 10% risk premium, the model puts the floor at 0.9. Whether there is a ceiling depends on whether any operator holds more DIVA than they want to keep as an investment.
 
 **A note on the data.** The paper discusses fully diluted valuation (FDV) relative to total value locked (TVL). The [Lido correlation script](https://github.com/markoinether/lst-correlations/blob/2d684a48db0765716acdf011c4407e438ed7bfa1/lido-tvl-mcap/lido_TVL_MCAP_correlation_clean.py#L9-L17) uses a column named `market_cap`. Market capitalization and FDV use different supply assumptions. Check the underlying series before interpreting that correlation as evidence about FDV.
 
@@ -47,11 +49,13 @@ Consider the paper's [oracle example](restaking/Diva%20restaking%20protocol%20sy
 | January 26 | [First rewards and tokenomics analyses](https://github.com/markoinether/diva-system-design-analysis/commit/6c25472885f18a9f467316827e01ddb09cf37d9f) |
 | February 8 | [Third version of the rewards analysis](https://github.com/markoinether/diva-system-design-analysis/commit/724cb8b0bfc2b37688bfd28fe65516e19c804b78) |
 | February 9 | [Revision to the operator reward function](https://github.com/markoinether/diva-system-design-analysis/commit/a896e95907612a57061e03e5cb6e341fcbd222bb) |
-| February 12 | [New section on harmful equilibria](https://github.com/markoinether/diva-system-design-analysis/commit/91859469943afb51912a37ed7c62ff68b22e294e) |
+| February 12 | [Analysis of harmful equilibria](https://github.com/markoinether/diva-system-design-analysis/commit/91859469943afb51912a37ed7c62ff68b22e294e). Under a variable reward rule, adding capacity can initially cut a large operator's earnings. The revision asks how long it takes to break even. |
 | March 26 | [Restaking design and updated workbook](https://github.com/markoinether/diva-system-design-analysis/commit/5dd5beedd8a057a229312c8c18b158a83454ea26) |
 | June 10 | [Pull request #1](https://github.com/markoinether/diva-system-design-analysis/pull/1) added the fifth collateral analysis and [merged into the original branch](https://github.com/markoinether/diva-system-design-analysis/commit/7a52611ae18f8307e6aed32c36fdb597ef68b908). |
 
 ## Working with the archive
+
+For the reasoning behind the assignment rules, follow the [share distribution study](system-design/Diva%20share%20distribution%20analysis%20v3.md), the [key share pricing study](system-design/Diva%20keyshare%20price%20analysis%20v2.md) and the [comparison of different values of K](system-design/Diva%20setting%20variable%20K%20value%20analysis%20v2.md).
 
 - The [operator distribution model](https://github.com/markoinether/operator-dist-modeling/tree/f5455f417b6d8de488cd9b68f42f06d3193b8e5d) contains the Python scripts and snapshots for Lido and Rocket Pool. The separate `cluster-modelling` submodule requires private access.
 - Some diagrams use Obsidian's Excalidraw plugin. The original notes also reference external charts and shared documents that may be unavailable.
