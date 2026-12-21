@@ -10,10 +10,23 @@ Diva needed operators ready to take on new Ethereum stake. Paying only for activ
 
 ## Decisions informed by the research
 
-Marko Zelman confirmed two outcomes on December 21, 2026.
+Marko Zelman confirmed both decisions on December 21, 2026. The supporting documents below are the latest versions in the 2024 archive.
 
-- **Operator assignments.** Diva implemented his recommendation to allocate [validator key shares](system-design/Diva%20share%20distribution%20analysis%20v3.md#definitions) to operators based on how much each operator staked.
-- **Operator collateral.** Based on his [collateral analysis](system-design/Diva%20collateral%20analysis%20v5.md#takeaway---using-diva-token-as-additional-collateral-is-not-recommended), Diva dropped the proposal to use the DIVA token as additional operator collateral.
+### Operator assignments
+
+Diva implemented Marko's recommendation to allocate validator key shares to operators based on how much each operator staked.
+
+- [Maximum share calculation v2](system-design/Diva%20max%20share%20calculation%20v2.md#getting-max-shares-at-given-collateral) derives the maximum number of shares an operator's collateral can support.
+- [Share distribution analysis v3](system-design/Diva%20share%20distribution%20analysis%20v3.md#definitions) distinguishes shares already assigned to validators from capacity available for future assignments.
+- [Key share pricing v2](system-design/Diva%20keyshare%20price%20analysis%20v2.md) and [parameter K analysis v2](system-design/Diva%20setting%20variable%20K%20value%20analysis%20v2.md) examine how the collateral required for each additional share affects small and large operators.
+
+### Operator collateral
+
+Based on Marko's analysis, Diva dropped the proposal to use the DIVA token as additional operator collateral.
+
+- [Collateral analysis v5](system-design/Diva%20collateral%20analysis%20v5.md#takeaway---using-diva-token-as-additional-collateral-is-not-recommended) gives the recommendation. The [valuation comparison](system-design/Diva%20collateral%20analysis%20v5.md#analyzing-collateral--fdv-across-projects) examines the evidence from other staking protocols.
+- [Tokenomics mechanisms analysis](tokenomics/Diva%20tokenomics%20mechanisms%20analysis.md#diva-as-an-operator-collateral) examines why operators and token holders might have different incentives.
+- [Model workbook v5](diva_analysis_v5.xlsx) contains eight scenarios for the value of locked DIVA in ether. See cells `Q3:Q10` on the **DIVA collateral analysis** sheet.
 
 ## Research questions
 
