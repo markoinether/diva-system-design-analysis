@@ -57,7 +57,7 @@ Consider the paper's [oracle example](restaking/Diva%20restaking%20protocol%20sy
 
 For the reasoning behind the assignment rules, follow the [share distribution study](system-design/Diva%20share%20distribution%20analysis%20v3.md), the [key share pricing study](system-design/Diva%20keyshare%20price%20analysis%20v2.md) and the [comparison of different values of K](system-design/Diva%20setting%20variable%20K%20value%20analysis%20v2.md).
 
-- The [operator distribution model](https://github.com/markoinether/operator-dist-modeling/tree/f5455f417b6d8de488cd9b68f42f06d3193b8e5d) contains the Python scripts and snapshots for Lido and Rocket Pool. The separate `cluster-modelling` submodule requires private access.
+- The [operator distribution model](https://github.com/markoinether/operator-dist-modeling/tree/f5455f417b6d8de488cd9b68f42f06d3193b8e5d) contains the Python scripts and snapshots for Lido and Rocket Pool. The [validator cluster model](https://github.com/markoinether/cluster-modelling) includes the Python simulations, charts and research report. Both submodules are public.
 - Some diagrams use Obsidian's Excalidraw plugin. The original notes also reference external charts and shared documents that may be unavailable.
 
 *Editorial note, December 2026. The introduction, reading guide and two-operator example were prepared with assistance from OpenAI Codex. The original research files and their revision history are unchanged.*
