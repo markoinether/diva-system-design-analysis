@@ -8,9 +8,12 @@ Diva needed operators ready to take on new Ethereum stake. Paying only for activ
 
 [**Start with the worked example**](READING-GUIDE.md#operator-rewards) or [read the original rewards analysis](system-design/Diva%20rewards%20allocation%20v3.md).
 
-## What Diva implemented
+## Decisions informed by the research
 
-Diva implemented Marko Zelman's recommendation to allocate [validator key shares](system-design/Diva%20share%20distribution%20analysis%20v3.md#definitions) to operators based on how much each operator staked. Marko confirmed this outcome on December 21, 2026. The rewards study explores a separate decision about how to pay those operators.
+Marko Zelman confirmed two outcomes on December 21, 2026.
+
+- **Operator assignments.** Diva implemented his recommendation to allocate [validator key shares](system-design/Diva%20share%20distribution%20analysis%20v3.md#definitions) to operators based on how much each operator staked.
+- **Operator collateral.** Based on his [collateral analysis](system-design/Diva%20collateral%20analysis%20v5.md#takeaway---using-diva-token-as-additional-collateral-is-not-recommended), Diva dropped the proposal to use the DIVA token as additional operator collateral.
 
 ## Research questions
 
