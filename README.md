@@ -8,6 +8,10 @@ Diva needed operators ready to take on new Ethereum stake. Paying only for activ
 
 [**Start with the worked example**](READING-GUIDE.md#operator-rewards) or [read the original rewards analysis](system-design/Diva%20rewards%20allocation%20v3.md).
 
+## What Diva implemented
+
+Diva implemented Marko Zelman's recommendation to allocate [validator key shares](system-design/Diva%20share%20distribution%20analysis%20v3.md#definitions) to operators based on how much each operator staked. Marko confirmed this outcome on December 21, 2026. The rewards study explores a separate decision about how to pay those operators.
+
 ## Research questions
 
 | Question | Original work |
@@ -22,6 +26,6 @@ The [reading guide](READING-GUIDE.md) walks through the calculations and the ass
 
 ## Research history
 
-The [June 10, 2024 snapshot](https://github.com/markoinether/diva-system-design-analysis/tree/7a52611ae18f8307e6aed32c36fdb597ef68b908) preserves 59 commits beginning January 26, 2024. The drafts, spreadsheets and design proposals reflect the work at that time. They do not establish which proposals Diva implemented.
+The [June 10, 2024 snapshot](https://github.com/markoinether/diva-system-design-analysis/tree/7a52611ae18f8307e6aed32c36fdb597ef68b908) preserves 59 commits beginning January 26, 2024. The drafts, spreadsheets and design proposals document the research as it developed.
 
 This introduction and the reading guide were added in December 2026. The [revision timeline](READING-GUIDE.md#revision-timeline) links to the original changes, including the February revisions to the rewards model.
